@@ -1,0 +1,11 @@
+flux_id;libelle_flux;famille_flux;cout_aide_tonne_eur;niveau_confiance;source;millesime;commentaire
+F01;Ordures ménagères résiduelles;OMR;229;Publié;Référentiel national des coûts ADEME;2016;Valeur publiée directement. Premier poste de coût (57% du coût aidé pour 44% des tonnages)
+F02;Recyclables secs hors verre;Collecte séparée;202;Publié;Référentiel national des coûts ADEME;2016;Valeur publiée directement. Emballages et papiers hors verre
+F03;Verre;Collecte séparée;60;Estimé;Reconstitution à partir des parts publiées;2016;2% du coût aidé pour 6% des tonnages. Coût faible car soutiens et revente matière élevés
+F04;Déchèteries;Déchèterie;115;Estimé;Reconstitution à partir des parts publiées;2016;22% du coût aidé pour 34% des tonnages. Deuxième poste de coût
+F05;Déchets verts;Déchèterie;95;Hypothèse;Extrapolation flux déchèterie;2016;Hypothèse de travail. Coût inférieur à la moyenne déchèterie (valorisation organique)
+F06;Encombrants;Déchèterie;150;Hypothèse;Extrapolation flux déchèterie;2016;Hypothèse de travail. Coût supérieur à la moyenne déchèterie (traitement complexe)
+F07;Biodéchets;Collecte séparée;180;Hypothèse;Extrapolation collecte séparée;2016;Hypothèse de travail. Flux en développement, coûts de collecte élevés
+F08;Gravats;Déchèterie;45;Hypothèse;Extrapolation flux déchèterie;2016;Hypothèse de travail. Coût faible, filière mature
+F09;Déchets dangereux;Déchèterie;450;Hypothèse;Extrapolation flux déchèterie;2016;Hypothèse de travail. Coût élevé (traitement spécialisé, faibles volumes)
+F99;Autres flux;Autres;150;Hypothèse;Moyenne pondérée approchée;2016;Valeur de repli pour les flux non catégorisés

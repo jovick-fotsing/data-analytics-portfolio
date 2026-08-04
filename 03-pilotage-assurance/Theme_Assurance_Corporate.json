@@ -1,0 +1,27 @@
+{
+  "name": "Assurance Corporate",
+  "dataColors": ["#14375E", "#2E86AB", "#48A9A6", "#7FB800", "#F2C14E", "#E4572E", "#6C757D", "#A5B1C2", "#1B9AAA", "#3D5A80"],
+  "background": "#FFFFFF",
+  "foreground": "#1B2A4A",
+  "tableAccent": "#14375E",
+  "good": "#2E7D5B",
+  "neutral": "#F2C14E",
+  "bad": "#C0392B",
+  "maximum": "#C0392B",
+  "center": "#F2C14E",
+  "minimum": "#2E7D5B",
+  "visualStyles": {
+    "*": {
+      "*": {
+        "title": [
+          { "fontColor": { "solid": { "color": "#14375E" } }, "fontSize": 13, "fontFamily": "Segoe UI Semibold", "alignment": "center" }
+        ],
+        "background": [ { "color": { "solid": { "color": "#FFFFFF" } } } ],
+        "border": [ { "color": { "solid": { "color": "#D9E0E6" } }, "show": true, "radius": 6 } ]
+      }
+    },
+    "page": {
+      "*": { "background": [ { "color": { "solid": { "color": "#F5F7F9" } }, "transparency": 0 } ] }
+    }
+  }
+}

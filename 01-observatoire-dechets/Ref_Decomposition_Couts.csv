@@ -1,0 +1,6 @@
+poste_id;libelle_poste;part_cout;statut;commentaire
+P01;Collecte;0,45;Hypothèse;Poste généralement dominant sur les flux collectés en porte à porte
+P02;Transport et transfert;0,15;Hypothèse;Équivalent des coûts de transport de la mission
+P03;Tri et surtri;0,20;Hypothèse;Passage en centre de tri puis surtri éventuel
+P04;Traitement et valorisation;0,15;Hypothèse;Recyclage, valorisation énergétique ou organique
+P05;Stockage et structure;0,05;Hypothèse;Stockage, frais de structure et communication

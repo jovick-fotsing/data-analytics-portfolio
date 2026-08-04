@@ -1,0 +1,21 @@
+agence_id,nom_agence,pays,region,ville,manager
+AG001,Agence Île-de-France,France,Île-de-France,Paris,M. Bernard
+AG002,Agence Auvergne-Rhône-Alpes,France,Auvergne-Rhône-Alpes,Toulouse,Mme García
+AG003,Agence Occitanie,France,Occitanie,Lyon,M. Rossi
+AG004,Agence Nouvelle-Aquitaine,France,Nouvelle-Aquitaine,Paris,M. Costa
+AG005,Agence Flandre,Belgique,Flandre,Bruxelles,Mme Ricci
+AG006,Agence Wallonie,Belgique,Wallonie,Anvers,M. Bernard
+AG007,Agence Bruxelles,Belgique,Bruxelles,Bruxelles,Mme Lefèvre
+AG008,Agence Madrid,Espagne,Madrid,Madrid,Mme García
+AG009,Agence Catalogne,Espagne,Catalogne,Séville,Mme Ricci
+AG010,Agence Andalousie,Espagne,Andalousie,Madrid,M. Costa
+AG011,Agence Lombardie,Italie,Lombardie,Milan,M. Costa
+AG012,Agence Latium,Italie,Latium,Rome,Mme García
+AG013,Agence Vénétie,Italie,Vénétie,Rome,Mme Ricci
+AG014,Agence Bavière,Allemagne,Bavière,Berlin,M. Bernard
+AG015,Agence Berlin,Allemagne,Berlin,Munich,M. Jansen
+AG016,Agence Rhénanie,Allemagne,Rhénanie,Berlin,M. Müller
+AG017,Agence Lisbonne,Portugal,Lisbonne,Lisbonne,Mme García
+AG018,Agence Porto,Portugal,Porto,Porto,Mme Lefèvre
+AG019,Agence Hollande,Pays-Bas,Hollande,Amsterdam,M. Jansen
+AG020,Agence Utrecht,Pays-Bas,Utrecht,Amsterdam,Mme Silva

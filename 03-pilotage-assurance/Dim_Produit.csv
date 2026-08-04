@@ -1,0 +1,16 @@
+produit_id,type_produit,gamme,prime_base
+P001,Auto,Essentiel,480.0
+P002,Auto,Confort,600.0
+P003,Auto,Premium,810.0
+P004,Habitation,Essentiel,200.0
+P005,Habitation,Confort,250.0
+P006,Habitation,Premium,337.5
+P007,Santé,Essentiel,960.0
+P008,Santé,Confort,1200.0
+P009,Santé,Premium,1620.0
+P010,Vie,Essentiel,720.0
+P011,Vie,Confort,900.0
+P012,Vie,Premium,1215.0
+P013,Prévoyance,Essentiel,320.0
+P014,Prévoyance,Confort,400.0
+P015,Prévoyance,Premium,540.0
