@@ -1,0 +1,32 @@
+# === Bases de données locales (trop lourdes / régénérables) ===
+*.db
+*.sqlite
+*.sqlite3
+*.sqbpro
+
+# === Gros jeux de données bruts ===
+# On ne versionne pas les données brutes lourdes (on met un lien vers la source).
+# Décommente la ligne suivante si tu veux exclure TOUS les CSV :
+# *.csv
+DataCoSupplyChainDataset.csv
+tokenized_access_logs.csv
+Fact_Orders.csv
+
+# === Fichiers temporaires Power BI / Office ===
+~$*
+*.tmp
+*.pbix.tmp
+
+# === Fichiers système ===
+.DS_Store
+Thumbs.db
+desktop.ini
+ehthumbs.db
+
+# === Secrets / identifiants (NE JAMAIS versionner) ===
+*.env
+.env
+credentials*
+*secret*
+*.pwd
+config.local.*
