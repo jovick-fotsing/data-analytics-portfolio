@@ -1,0 +1,108 @@
+{
+  "name": "Carnet Technique",
+  "dataColors": [
+    "#B87333",
+    "#2E2823",
+    "#7C9A92",
+    "#D4A373",
+    "#6B7B8C",
+    "#A0522D",
+    "#C9A227",
+    "#8A8178"
+  ],
+  "foreground": "#2E2823",
+  "foregroundNeutralSecondary": "#6B6259",
+  "foregroundNeutralTertiary": "#A79E93",
+  "background": "#F4EEE2",
+  "backgroundLight": "#FBF8F1",
+  "backgroundNeutral": "#EAE1D2",
+  "tableAccent": "#B87333",
+  "good": "#7C9A92",
+  "neutral": "#C9A227",
+  "bad": "#A0522D",
+  "maximum": "#B87333",
+  "center": "#D4A373",
+  "minimum": "#F4EEE2",
+  "null": "#EAE1D2",
+  "hyperlink": "#B87333",
+  "textClasses": {
+    "title": {
+      "fontFace": "Segoe UI Semibold",
+      "fontSize": 14,
+      "color": "#2E2823"
+    },
+    "header": {
+      "fontFace": "Segoe UI Semibold",
+      "fontSize": 12,
+      "color": "#2E2823"
+    },
+    "callout": {
+      "fontFace": "Segoe UI Light",
+      "fontSize": 40,
+      "color": "#B87333"
+    },
+    "label": {
+      "fontFace": "Segoe UI",
+      "fontSize": 10,
+      "color": "#6B6259"
+    }
+  },
+  "visualStyles": {
+    "*": {
+      "*": {
+        "background": [
+          {
+            "show": true,
+            "color": { "solid": { "color": "#FCFAF5" } },
+            "transparency": 0
+          }
+        ],
+        "border": [
+          {
+            "show": true,
+            "color": { "solid": { "color": "#EAE1D2" } },
+            "radius": 10
+          }
+        ],
+        "dropShadow": [
+          {
+            "show": true
+          }
+        ],
+        "title": [
+          {
+            "show": true,
+            "fontColor": { "solid": { "color": "#2E2823" } },
+            "fontFamily": "Segoe UI Semibold",
+            "fontSize": 13,
+            "alignment": "left",
+            "background": { "solid": { "color": "#FCFAF5" } }
+          }
+        ]
+      }
+    },
+    "card": {
+      "*": {
+        "calloutValue": [
+          {
+            "fontFamily": "Segoe UI Light",
+            "fontSize": 34,
+            "color": { "solid": { "color": "#B87333" } }
+          }
+        ],
+        "categoryLabel": [
+          {
+            "fontFamily": "Segoe UI",
+            "fontSize": 11,
+            "color": { "solid": { "color": "#6B6259" } }
+          }
+        ]
+      }
+    },
+    "lineChart": {
+      "*": {
+        "labels": [{ "color": { "solid": { "color": "#6B6259" } } }]
+      }
+    }
+  }
+}
