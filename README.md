@@ -27,6 +27,7 @@ Bienvenue sur mon portfolio de projets Business Intelligence. Chaque projet illu
 | **01** | [🗑️ Observatoire des déchets](./01-observatoire-dechets) | Secteur public / environnement | Power Query · DAX · Power BI |
 | **02** | [🚚 Performance Supply Chain](./02-supply-chain) | Retail / logistique | **SQL** · Power Query · DAX · Power BI |
 | **03** | [🛡️ Pilotage assurance](./03-pilotage-assurance) | Assurance / finance | **PostgreSQL · API REST** · DAX · Power BI |
+| **04** | [⚡ Prévision consommation électrique](https://github.com/jovick-fotsing/data-analytics-portfolio/blob/main/04-prevision-consommation-electrique) | Énergie | **Python (ML)** · **API REST** · Power BI · DAX |
 
 Chaque dossier contient une **étude de cas détaillée**, les **scripts** et des **captures** du dashboard.
 
