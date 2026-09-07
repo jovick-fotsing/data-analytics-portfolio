@@ -1,0 +1,57 @@
+version: 2
+
+models:
+
+  - name: fait_vols_enrichi
+    description: >
+      Table de faits enrichie : fait_vols augmente des dimensions derivees
+      (heure locale New York, saison, categorie de visibilite, tranche de distance)
+      et des indicatrices de ponctualite au seuil de 15 minutes (norme DOT).
+      Source unique du tableau de bord Looker Studio.
+    columns:
+      - name: nom_compagnie
+        tests:
+          - not_null
+      - name: heure_ny
+        description: "Heure de depart programmee, fuseau America/New_York (0-23)"
+        tests:
+          - not_null
+      - name: saison
+        tests:
+          - accepted_values:
+              arguments:
+                values: ['Hiver', 'Printemps', 'Ete', 'Automne']
+      - name: est_retard_depart
+        description: "Indicatrice 0/1 : retard au depart superieur a 15 minutes"
+        tests:
+          - not_null
+          - accepted_values:
+              arguments:
+                values: [0, 1]
+                quote: false
+      - name: est_retard_arrivee
+        description: "Indicatrice 0/1 : retard a l arrivee superieur a 15 minutes"
+        tests:
+          - not_null
+          - accepted_values:
+              arguments:
+                values: [0, 1]
+                quote: false
+
+  - name: mart_performance_compagnies
+    description: >
+      Une ligne par compagnie. Compare le taux de retard au depart observe
+      au taux attendu compte tenu de ses conditions d exploitation
+      (heure, saison, visibilite), par standardisation indirecte.
+      ratio_obs_att > 1 = performance inferieure a ce que les conditions expliquent.
+    columns:
+      - name: nom_compagnie
+        tests:
+          - unique
+          - not_null
+      - name: nb_vols
+        tests:
+          - not_null
+      - name: ratio_obs_att
+        tests:
+          - not_null

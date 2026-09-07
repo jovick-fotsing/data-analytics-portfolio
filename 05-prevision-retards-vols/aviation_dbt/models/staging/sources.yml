@@ -1,0 +1,13 @@
+version: 2
+
+sources:
+  - name: aviation
+    description: "Données brutes des vols NYC 2013 chargées dans BigQuery"
+    database: magnetic-cairn-424318-e3
+    schema: aviation
+    tables:
+      - name: flights
+      - name: airlines
+      - name: airports
+      - name: planes
+      - name: weather

@@ -1,0 +1,13 @@
+﻿# Donnees brutes : 33 Mo, regenerables via export.py
+*.csv
+
+# Artefacts dbt : regenerables via dbt run
+aviation_dbt/target/
+aviation_dbt/logs/
+aviation_dbt/dbt_packages/
+logs/
+
+# Environnements et fichiers locaux
+.venv/
+__pycache__/
+.user.yml

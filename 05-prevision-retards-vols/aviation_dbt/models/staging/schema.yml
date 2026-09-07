@@ -1,0 +1,36 @@
+version: 2
+
+models:
+  - name: stg_flights
+    description: "Vols nettoyés au départ de New York (2013), vols annulés écartés."
+    columns:
+      - name: code_compagnie
+        description: "Code de la compagnie aérienne (2 lettres)."
+        tests:
+          - not_null
+          # chaque code compagnie doit exister dans la table des compagnies
+          - relationships:
+              to: ref('stg_airlines')
+              field: code_compagnie
+      - name: retard_arrivee_min
+        description: "Retard à l'arrivée en minutes (positif = retard)."
+        tests:
+          - not_null
+
+  - name: stg_airlines
+    description: "Dimension compagnies : code -> nom."
+    columns:
+      - name: code_compagnie
+        description: "Code unique de la compagnie."
+        tests:
+          - not_null
+          - unique
+
+  - name: stg_airports
+    description: "Dimension aéroports : code FAA -> nom et position."
+    columns:
+      - name: code_aeroport
+        description: "Code FAA unique de l'aéroport."
+        tests:
+          - not_null
+          - unique
