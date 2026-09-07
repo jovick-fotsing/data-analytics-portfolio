@@ -249,6 +249,10 @@ l'analyse descriptive avait identifiée. Deux méthodes indépendantes, une mêm
   Un AUC de 0,71 est cohérent avec cette limite, et il faut la dire plutôt que de la masquer.
 - **Le modèle sous-estime le risque** (voir ci-dessus).
 
+**[→ Journal technique](docs/journal-technique.md)** — les treize pièges rencontrés
+pendant ce projet et leur méthode de diagnostic : fuseaux horaires, paradoxe de
+l'exactitude, moyenne de ratios, hypothèse invalidée, fuite de données.
+
 ## Reproduire le projet
 
 **Prérequis :** un projet Google Cloud avec BigQuery (le mode Sandbox suffit — gratuit, sans
@@ -283,7 +287,9 @@ l'ordre explicite ci-dessus.
 05-prevision-retards-vols/
 ├── README.md
 ├── export.py                       génération des CSV depuis nycflights13
-├── docs/images/                    captures du tableau de bord
+├── docs/
+│   ├── journal-technique.md        pièges rencontrés et diagnostic
+│   └── images/                     captures du tableau de bord
 └── aviation_dbt/
     ├── dbt_project.yml
     ├── models/
