@@ -1,0 +1,31 @@
+﻿competence;type;freq_DA;freq_PO;freq_DA_client_final;place_dans_le_projet
+Gestion de projet / conduite du changement;PO;24;62;26;Objectif du projet
+Qualité des données;fonctionnel;52;62;63;Objectif du projet
+Python (analyse);technique;40;20;56;Objectif du projet
+Gouvernance (dictionnaire, lineage, catalogue);fonctionnel;21;45;30;Objectif du projet
+Git / versionnement;technique;22;8;30;Objectif du projet
+Backlog, user stories, priorisation;PO;3;78;0;Objectif du projet
+Cloud GCP / BigQuery;technique;24;20;26;Objectif du projet
+Statistiques / tests;analytique;21;0;30;Objectif du projet
+IA générative appliquée à la data;technique;13;18;19;Option si le temps le permet
+Databricks;technique;8;10;7;Option si le temps le permet
+Prévision / ML;analytique;11;0;19;Option si le temps le permet
+Cloud Azure / AWS;technique;8;20;0;Option si le temps le permet
+Dataiku / Alteryx / Knime;technique;13;0;19;Option si le temps le permet
+Orchestration (Airflow);technique;2;12;4;Option si le temps le permet
+Data storytelling;analytique;14;0;19;Option si le temps le permet
+dbt;technique;5;10;7;Option si le temps le permet
+Snowflake;technique;6;5;7;Option si le temps le permet
+RGPD;fonctionnel;3;10;0;Option si le temps le permet
+Microsoft Fabric;technique;3;5;4;Option si le temps le permet
+KPI / reporting;fonctionnel;84;48;78;Socle mobilisé
+SQL;technique;79;52;89;Socle mobilisé
+Recueil du besoin / ateliers;fonctionnel;54;68;44;Socle mobilisé
+Power BI / DAX;technique;60;30;41;Socle mobilisé
+Modélisation (Kimball);fonctionnel;29;30;22;Socle mobilisé
+Autre outil de dataviz (Tableau, Qlik);technique;29;15;41;Socle mobilisé
+Recette / tests;fonctionnel;22;32;22;Socle mobilisé
+Excel avancé;technique;30;2;48;Socle mobilisé
+Automatisation;fonctionnel;30;0;44;Socle mobilisé
+Scrum / Agile / Kanban;PO;10;62;7;Socle mobilisé
+Rédaction de specs;fonctionnel;17;32;22;Socle mobilisé

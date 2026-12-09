@@ -1,0 +1,27 @@
+# Données brutes et volumineuses (régénérées par les scripts de src/)
+data/
+*.parquet
+*.geojson
+*.zip
+
+# Secrets et identifiants (clés Google Cloud, variables d'environnement)
+.env
+*.json.key
+credentials*.json
+service-account*.json
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+venv/
+.ipynb_checkpoints/
+
+# Fichiers Power BI temporaires
+*.pbix.bak
+~$*
+
+# Système
+.DS_Store
+Thumbs.db
+desktop.ini
