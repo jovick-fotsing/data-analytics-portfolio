@@ -1,0 +1,65 @@
+erDiagram
+    dim_date                ||--o{ fait_sessions    : date_key
+    dim_point_de_charge     ||--o{ fait_sessions    : point_key
+    dim_abonne              ||--o{ fait_sessions    : abonne_key
+    dim_offre               ||--o{ fait_sessions    : offre_key
+    dim_date                ||--o{ fait_maintenance : date_key
+    dim_point_de_charge     ||--o{ fait_maintenance : point_key
+    dim_panne               ||--o{ fait_maintenance : panne_key
+
+    fait_sessions {
+        int    date_key_FK
+        int    point_key_FK
+        int    abonne_key_FK
+        int    offre_key_FK
+        double energie_kwh
+        double montant_ttc_eur
+        double duree_min
+        string session_id
+        string mode_paiement
+        string periode_tarifaire
+    }
+    fait_maintenance {
+        int    date_key_FK
+        int    point_key_FK
+        int    panne_key_FK
+        double cout_eur
+        double duree_h
+        int    nb_pieces
+        string intervention_id
+        string prestataire
+    }
+    dim_date {
+        int  date_key_PK
+        date jour
+        int  annee_mois_trimestre
+        bool est_ferie_est_ouvre
+    }
+    dim_point_de_charge {
+        int    point_key_PK
+        string point_id
+        string constructeur_modele
+        double puissance_kw
+        string station_ville_departement
+        string type_site
+    }
+    dim_abonne {
+        int    abonne_key_PK
+        string id_abonne
+        string id_client
+        string offre_periode
+        date   date_debut_date_fin
+        bool   est_courante
+    }
+    dim_offre {
+        int    offre_key_PK
+        string code_offre
+        double abonnement_mensuel_ttc_eur
+        double remise_kwh_pct
+    }
+    dim_panne {
+        int    panne_key_PK
+        string code_panne
+        string libelle_panne
+        string famille
+    }

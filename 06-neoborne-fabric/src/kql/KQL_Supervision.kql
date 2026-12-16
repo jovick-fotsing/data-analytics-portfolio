@@ -1,0 +1,98 @@
+// =====================================================================
+// KQL_Supervision — supervision temps réel des bornes NeoBorne
+// Eventhouse EH_Telemetrie · base KQL EH_Telemetrie · table telemetrie
+// Source : formation Microsoft Fabric, chapitre 3.3 — requêtes exécutées
+//          et vérifiées sur l'échantillon de 20 000 événements.
+// =====================================================================
+
+
+// ---------------------------------------------------------------------
+// 1. Contrôles après import
+// ---------------------------------------------------------------------
+
+telemetrie
+| count
+// attendu : 20000
+
+telemetrie
+| where isnull(puissance_instantanee_kw)
+| count
+// attendu : 45   -- les "N/A" convertis en vide par le typage real
+
+
+// ---------------------------------------------------------------------
+// 2. Fonction de nettoyage : un message par event_id, point_id obligatoire
+// ---------------------------------------------------------------------
+
+.create-or-alter function with (folder = "NeoBorne") telemetrie_propre() {
+    telemetrie
+    | where isnotempty(point_id)
+    | summarize take_any(*) by event_id
+}
+
+telemetrie_propre()
+| count
+// attendu : 19852  = 20000 - 103 doublons - 45 sans point_id
+
+
+// ---------------------------------------------------------------------
+// 3. Photo du réseau : dernier état connu de chaque borne
+// ---------------------------------------------------------------------
+
+telemetrie_propre()
+| summarize arg_max(horodatage, statut, temperature_interne_c) by point_id
+| summarize bornes = count() by statut
+// 540 disponibles · 468 en charge · 36 hors service · 1 en erreur
+
+
+// Les bornes en panne à l'instant T
+telemetrie_propre()
+| summarize arg_max(horodatage, *) by point_id
+| where statut in ("Erreur", "Hors service")
+| project point_id, station_id, statut, code_erreur, depuis = horodatage
+// 37 bornes
+
+
+// ---------------------------------------------------------------------
+// 4. Puissance délivrée par station, par fenêtre de 5 minutes
+//    Deux étapes : le dernier état de chaque borne dans la fenêtre,
+//    puis la somme par station. Sans la première, une borne qui a parlé
+//    trois fois dans la fenêtre compterait trois fois.
+// ---------------------------------------------------------------------
+
+telemetrie_propre()
+| summarize arg_max(horodatage, statut, puissance_instantanee_kw)
+    by point_id, station_id, fenetre = bin(horodatage, 5m)
+| summarize bornes_en_charge = countif(statut == "En charge"),
+            puissance_kw     = round(sum(puissance_instantanee_kw), 1),
+            bornes_vues      = count()
+    by station_id, fenetre
+| order by fenetre asc, puissance_kw desc
+// attendu : 4157 lignes
+
+
+// ---------------------------------------------------------------------
+// 5. Vue réseau — puissance totale par fenêtre de 5 minutes
+//    Capture : captures/04_kql_puissance_reseau.png
+// ---------------------------------------------------------------------
+
+telemetrie_propre()
+| summarize arg_max(horodatage, statut, puissance_instantanee_kw)
+    by point_id, fenetre = bin(horodatage, 5m)
+| summarize puissance_kw = round(sum(puissance_instantanee_kw), 1)
+    by fenetre
+| order by fenetre asc
+| render timechart
+// 31 fenêtres, plateau à ~10 000 kW à partir de 07:00
+
+
+// ---------------------------------------------------------------------
+// 6. Surveillance des retards (flux en direct uniquement)
+//    Sans objet sur un échantillon importé en une fois : ingestion_time()
+//    y est identique pour toutes les lignes.
+// ---------------------------------------------------------------------
+
+telemetrie_live
+| extend retard = ingestion_time() - horodatage
+| where retard > 5m
+| project horodatage, point_id, retard
