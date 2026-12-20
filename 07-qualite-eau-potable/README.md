@@ -13,7 +13,7 @@ Où un exploitant ou une collectivité doit-il investir en priorité ?**
 |---|---|---|
 | 0 — Étude du marché et choix du sujet | ✅ Terminée (08/12/2026) | [`docs/00-etude-marche.md`](docs/00-etude-marche.md) |
 | 1 — Validation des données | ✅ Terminée (18/12/2026) — **GO**, France 2023-2025 | [`docs/01-audit-donnees.md`](docs/01-audit-donnees.md) |
-| 2 — Cadrage fonctionnel | ⏳ À venir | `docs/fonctionnel/` |
+| 2 — Cadrage fonctionnel | ✅ Terminée (20/12/2026) | [`docs/fonctionnel/`](docs/fonctionnel/) — cadrage, hypothèses, KPI, backlog, maquette, recette |
 | 3 — Conception technique | ⏳ À venir | `docs/technique/` |
 | 4 — Ingestion et préparation | ⏳ À venir | `src/` |
 | 5 — Analyse | ⏳ À venir | `docs/05-resultats-analyse.md` |
@@ -26,6 +26,15 @@ Le sujet a été choisi à partir de l'analyse de **103 offres récentes** (Data
 il fait travailler les compétences les plus demandées (Python, qualité des données, gouvernance, statistiques,
 BigQuery, Git) sur les données officielles du contrôle sanitaire de l'eau (plusieurs millions d'analyses par an).
 Détails : [`docs/00-etude-marche.md`](docs/00-etude-marche.md).
+
+## Cadrage (scénario)
+
+Le besoin est porté par **AquaNova**, un exploitant d'eau **fictif** imaginé pour le projet ; les données, elles, sont réelles.
+Son comité de direction doit choisir, pour 2027, la dizaine de réseaux où investir en priorité.
+
+- **5 hypothèses testables**, avec leurs seuils fixés avant de regarder les données : [`02-questions-analytiques.md`](docs/fonctionnel/02-questions-analytiques.md)
+- **15 indicateurs** définis précisément, dont un score de priorité sur 100 (gravité sanitaire, habitants, répétition, signaux de fonctionnement) : [`03-dictionnaire-kpi.md`](docs/fonctionnel/03-dictionnaire-kpi.md)
+- **16 user stories** en 4 sprints, **5 pages** de tableau de bord, **20 tests** de recette : [`04-backlog.md`](docs/fonctionnel/04-backlog.md), [`05-maquette.md`](docs/fonctionnel/05-maquette.md), [`06-plan-de-recette.md`](docs/fonctionnel/06-plan-de-recette.md)
 
 ## Données
 

@@ -29,3 +29,18 @@ Problèmes rencontrés au fil du projet : symptôme → cause → solution.
 | 5 | 17,8 % de non-conformités « chimiques » qui semblaient alarmantes | Confusion entre limites de qualité (sanitaires) et références de qualité (fonctionnement) | Lecture séparée des deux familles, d'après les définitions officielles |
 | 6 | 0,09 % de communes introuvables à l'INSEE, mais 5 % de population non rattachée | Paris, Lyon, Marseille découpées en arrondissements à l'INSEE ; communes nouvelles | Correction prévue en phase 4 (agrégation des arrondissements, table des communes déléguées) |
 | 7 | Quota BigQuery Sandbox de 10 GiB à vie, tables expirées après 60 jours | Limites du mode gratuit | Traitement en local (Python, Parquet), seules les tables finales vont dans BigQuery |
+
+---
+
+## Phase 2 — Cadrage fonctionnel
+
+| # | Problème | Cause | Solution |
+|---|---|---|---|
+| 1 | Hypothèses impossibles à trancher (« les petits réseaux ont plus de problèmes ») | Aucun seuil de confirmation fixé à l'avance | Chaque hypothèse reçoit un seuil chiffré avant toute analyse (ex. « au moins 2 fois plus ») |
+| 2 | Comparer des nombres de dépassements entre réseaux de tailles très différentes | Un grand réseau est plus contrôlé, donc a mécaniquement plus de dépassements | Raisonner en taux (dépassements ÷ prélèvements contrôlés), jamais en nombres seuls |
+| 3 | Critères de priorité confondus avec des analyses générales | « Comparer les régions » ou « regarder la saison » décrivent une tendance, pas un classement réseau par réseau | Grille de tri appliquée à chaque réseau : score sur 100 avec 4 critères pondérés |
+| 4 | Un petit réseau dangereux risquait de disparaître du classement, écrasé par le critère population | Un score unique mélange deux décisions différentes | Deux listes : alerte sanitaire (toutes tailles) et investissement 2027 (score) |
+| 5 | Critères dans des unités différentes (taux en %, habitants de 50 à 500 000) | Impossible de les additionner tels quels | Conversion de chaque critère en rang centile (0 à 100) avant pondération |
+| 6 | Taux extrêmes sur des réseaux très peu contrôlés (1 dépassement sur 2 prélèvements = 50 %) | Effet des petits échantillons | Réseaux de moins de 12 prélèvements sur 3 ans exclus du score, listés à part |
+| 7 | Population comptée deux fois pour les communes desservies par plusieurs réseaux (19 % des communes) | La part d'eau fournie par chaque réseau n'est pas connue | Répartition à parts égales entre réseaux (approximation documentée) ; communes distinctes pour la population exposée |
+| 8 | Risque qu'un filtre région modifie aussi la moyenne France dans le tableau de bord | Comportement par défaut des filtres Power BI | Règle écrite dans la maquette et test de recette dédié (R09) |
