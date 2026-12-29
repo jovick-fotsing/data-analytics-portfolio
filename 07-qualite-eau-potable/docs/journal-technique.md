@@ -44,3 +44,16 @@ Problèmes rencontrés au fil du projet : symptôme → cause → solution.
 | 6 | Taux extrêmes sur des réseaux très peu contrôlés (1 dépassement sur 2 prélèvements = 50 %) | Effet des petits échantillons | Réseaux de moins de 12 prélèvements sur 3 ans exclus du score, listés à part |
 | 7 | Population comptée deux fois pour les communes desservies par plusieurs réseaux (19 % des communes) | La part d'eau fournie par chaque réseau n'est pas connue | Répartition à parts égales entre réseaux (approximation documentée) ; communes distinctes pour la population exposée |
 | 8 | Risque qu'un filtre région modifie aussi la moyenne France dans le tableau de bord | Comportement par défaut des filtres Power BI | Règle écrite dans la maquette et test de recette dédié (R09) |
+
+---
+
+## Phase 3 — Conception technique
+
+| # | Problème | Cause | Solution |
+|---|---|---|---|
+| 1 | Hésitation sur le rôle du Parquet (stockage brut ou couche préparée ?) | Les couches raw, staging et marts n'étaient pas définies | Raw = fichiers d'origine intacts ; Parquet seulement pour staging et marts |
+| 2 | Transformations prévues en SQL dans BigQuery | Réflexe « tout dans l'entrepôt » | Nettoyage en Python en local : le Sandbox n'offre que 10 GiB de stockage à vie, les CSV bruts (~2 Go par an) n'y vont jamais |
+| 3 | Un seul grain « analyse » envisagé pour la table de faits | Le taux par paramètre exige le détail par analyse | Constellation : un fait par prélèvement (la plupart des KPI) et un fait par analyse limité aux paramètres avec limite de qualité (taux par paramètre, PFAS) |
+| 4 | Un réseau peut desservir des communes de plusieurs régions | Relation réseau ↔ commune « plusieurs à plusieurs » | Table pont avec poids de population ; région principale = région où le réseau dessert le plus d'habitants |
+| 5 | Les vues BigQuery disparaissent aussi après 60 jours en mode Sandbox | Expiration par défaut des tables, vues et partitions | Code SQL des vues versionné dans `src/sql/` pour les recréer |
+| 6 | L'identifiant d'un projet GCP doit être unique au monde | Règle Google Cloud | Identifiant vérifié à la création (`p07-qualite-eau`, disponible) et noté pour le code |

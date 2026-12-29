@@ -14,7 +14,7 @@ Où un exploitant ou une collectivité doit-il investir en priorité ?**
 | 0 — Étude du marché et choix du sujet | ✅ Terminée (08/12/2026) | [`docs/00-etude-marche.md`](docs/00-etude-marche.md) |
 | 1 — Validation des données | ✅ Terminée (18/12/2026) — **GO**, France 2023-2025 | [`docs/01-audit-donnees.md`](docs/01-audit-donnees.md) |
 | 2 — Cadrage fonctionnel | ✅ Terminée (20/12/2026) | [`docs/fonctionnel/`](docs/fonctionnel/) — cadrage, hypothèses, KPI, backlog, maquette, recette |
-| 3 — Conception technique | ⏳ À venir | `docs/technique/` |
+| 3 — Conception technique | ✅ Terminée (29/12/2026) | [`docs/technique/architecture.md`](docs/technique/architecture.md) — architecture, modèle en constellation, conventions |
 | 4 — Ingestion et préparation | ⏳ À venir | `src/` |
 | 5 — Analyse | ⏳ À venir | `docs/05-resultats-analyse.md` |
 | 6 — Modélisation avancée | ⏳ Si pertinent | |
@@ -41,6 +41,15 @@ Son comité de direction doit choisir, pour 2027, la dizaine de réseaux où inv
 Contrôle sanitaire de l'eau du robinet (ministère chargé de la Santé, Licence Ouverte 2.0) : environ 2 Go par année,
 plusieurs millions d'analyses. Croisé avec les populations communales de l'INSEE.
 Périmètre : **France entière, 2023 à 2025**.
+
+## Architecture
+
+Python prépare les données en local (couches raw → staging → marts en Parquet), BigQuery stocke le modèle final
+et sert au contrôle en SQL, Power BI restitue. Le modèle est une **constellation** : une table de faits par prélèvement,
+une table de faits par analyse d'un paramètre soumis à une limite sanitaire, et des dimensions partagées
+(date, réseau, commune, paramètre). Détails et schémas : [`docs/technique/architecture.md`](docs/technique/architecture.md).
+
+![Projet BigQuery et dataset du projet](docs/images/phase3-bigquery-dataset.png)
 
 ## Stack prévue
 
