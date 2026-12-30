@@ -192,8 +192,8 @@ Un réseau dessert plusieurs communes, et une commune peut être desservie par p
 | `04_staging.py` | CSV → Parquet propre (`staging/`) | ~6 min (6,3 Go de CSV → 0,24 Go) |
 | `05_marts.py` | construction de la constellation (`marts/`), quarantaine | ~6 min (12,6 Mo) |
 | `06_tests_qualite.py` | tests R01 à R08, code retour 1 en cas d'échec | < 1 min |
-| `07_charger_bigquery.py` (à venir) | chargement des marts dans BigQuery | |
-| `sql/` (à venir) | vues des indicateurs et requêtes de contrôle | |
+| `07_charger_bigquery.py` | chargement des marts dans BigQuery, contrôle du nombre de lignes, suivi du volume | ~1 min (90,2 Mo dans BigQuery) |
+| `sql/*.sql` + `08_creer_vues.py` | 6 vues des indicateurs (K1 à K13) ; contrôle SQL / Python des prélèvements par année | ~1 min |
 
 ## 6. Tests de qualité par couche
 

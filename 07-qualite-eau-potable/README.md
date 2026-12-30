@@ -15,7 +15,7 @@ Où un exploitant ou une collectivité doit-il investir en priorité ?**
 | 1 — Validation des données | ✅ Terminée (18/12/2026) — **GO**, France 2023-2025 | [`docs/01-audit-donnees.md`](docs/01-audit-donnees.md) |
 | 2 — Cadrage fonctionnel | ✅ Terminée (20/12/2026) | [`docs/fonctionnel/`](docs/fonctionnel/) — cadrage, hypothèses, KPI, backlog, maquette, recette |
 | 3 — Conception technique | ✅ Terminée (29/12/2026) | [`docs/technique/architecture.md`](docs/technique/architecture.md) — architecture, modèle en constellation, conventions |
-| 4 — Ingestion et préparation | 🔄 Sprint S1 terminé (30/12/2026) : pipeline et tests au vert | [`src/`](src/) — téléchargement, nettoyage, constellation, tests de qualité |
+| 4 — Ingestion et préparation | ✅ Terminée (30/12/2026) | [`src/`](src/) — téléchargement, nettoyage, constellation, tests de qualité, chargement BigQuery, vues SQL |
 | 5 — Analyse | ⏳ À venir | `docs/05-resultats-analyse.md` |
 | 6 — Modélisation avancée | ⏳ Si pertinent | |
 | 7 — Restitution | ⏳ À venir | `dashboard/` |
@@ -87,6 +87,12 @@ python src/03_telecharger.py      # télécharge et vérifie 2023-2025 (~870 Mo)
 python src/04_staging.py          # CSV -> Parquet nettoyé
 python src/05_marts.py            # modèle en constellation
 python src/06_tests_qualite.py    # tests de qualité (code retour 1 en cas d'échec)
+python src/07_charger_bigquery.py # chargement dans BigQuery (gcloud auth application-default login au préalable)
+python src/08_creer_vues.py       # vues SQL des indicateurs + contrôle SQL / Python
 ```
 
+Le projet GCP et le dataset se règlent dans `src/config.py` (`GCP_PROJET`, `BQ_DATASET`). En mode Sandbox, tables et vues expirent après 60 jours : relancer les deux dernières commandes suffit.
+
 ![Tests de qualité au vert](docs/images/phase4-tests-qualite.png)
+
+![Tables chargées dans BigQuery](docs/images/phase4-bigquery-tables.png)

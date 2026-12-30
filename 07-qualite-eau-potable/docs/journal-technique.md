@@ -75,3 +75,7 @@ Problèmes rencontrés au fil du projet : symptôme → cause → solution.
 | 9 | Paramètres mal classés (Fluopicolide en microbiologie, chlorure de vinyle en pesticides…) | Règles par fragment de mot (« COLI ») et accents | Relecture humaine, règles v2 (mots entiers, sans accents, famille Radioactivité) |
 | 10 | Test R08 en échec (détail 78 193 / agrégat 78 199) | Le test fusionnait deux analyses d'un même paramètre dans un même prélèvement | Clé de comptage = prélèvement + paramètre + référence d'analyse + valeur ; 9 analyses répétées trouvées, R08 au vert |
 | 11 | Mise à jour de pip refusée (« Accès refusé ») | Python installé pour tout l'ordinateur | Sans objet : pyarrow était déjà installé |
+| 12 | 90,2 Mo occupés dans BigQuery pour 12,6 Mo de Parquet | BigQuery mesure le volume non compressé | Suivi du volume à chaque chargement (`audit/chargements_bigquery.csv`) : 0,84 % du quota gratuit |
+| 13 | Tables et vues supprimées automatiquement au bout de 60 jours (Sandbox) | Règle du mode gratuit | Rechargement par script ; code SQL des vues versionné dans `src/sql/` |
+| 14 | Résultats BigQuery impossibles à lire en tableau Python | Module `db-dtypes` manquant | `python -m pip install db-dtypes` |
+| 15 | Poids du score et liste des régions recopiés dans le SQL | Risque d'écart entre Python et SQL | Valeurs `{entre accolades}` dans les fichiers SQL, remplies depuis `config.py` |
