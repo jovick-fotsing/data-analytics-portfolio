@@ -25,7 +25,7 @@
 
 | Fichier | Contenu | Grain (une ligne =) | Clé |
 |---|---|---|---|
-| `DIS_PLV_<année>_<dept>.txt` | Prélèvements et conclusions de conformité | un prélèvement × une commune desservie | `referenceprel` (+ `cdreseau`, `inseecommuneprinc`) |
+| `DIS_PLV_<année>_<dept>.txt` | Prélèvements et conclusions de conformité | un prélèvement × un réseau (corrigé le 30/12/2026, voir le journal technique) | `referenceprel` (+ `cdreseau`, `inseecommuneprinc`) |
 | `DIS_RESULT_<année>_<dept>.txt` | Résultats d'analyse | un paramètre analysé dans un prélèvement | `referenceprel` + `cdparametresiseeaux` |
 | `DIS_COM_UDI_<année>.txt` (national) | Lien réseau de distribution ↔ commune | une commune (ou un quartier) × un réseau | `inseecommune` + `quartier` + `cdreseau` |
 | INSEE `donnees_communes.csv` | Population municipale | une commune | `COM` (code à 5 caractères) |
@@ -77,7 +77,7 @@ Scripts : [`src/01_audit_echantillon.py`](../src/01_audit_echantillon.py) et [`s
 | Limites chimiques | 8 | 0,22 % |
 | Références bactériologiques | 111 | 3,10 % |
 | Références chimiques | 637 | 17,76 % |
-| Code « S » (bactériologie) | 36 | 1,00 % — signification à documenter |
+| Code « S » (bactériologie) | 36 | 1,00 % — « sans objet » : paramètre non mesuré (documentation officielle, lue en phase 4) |
 
 **Lecture :** au maximum 0,73 % des prélèvements dépassent une limite sanitaire, soit au moins 99,3 % de conformité sanitaire.
 Les 17,8 % concernent des **références** : des indicateurs de fonctionnement des installations, à analyser en phase 5
@@ -89,11 +89,11 @@ Les 17,8 % concernent des **références** : des indicateurs de fonctionnement d
 
 | # | Point | Impact | Traitement prévu |
 |---|---|---|---|
-| 1 | Un prélèvement apparaît sur plusieurs lignes (une par commune desservie) | Double comptage si on compte les lignes | Compter les `referenceprel` distincts |
+| 1 | Un prélèvement apparaît sur plusieurs lignes (une par réseau alimenté ; « par commune » dans la première version, corrigé en phase 4) | Double comptage si on compte les lignes | Compter les `referenceprel` distincts |
 | 2 | 19 % des communes sont alimentées par plusieurs réseaux | Double comptage de population | Règle de calcul « au niveau commune » à définir en phase 2 |
 | 3 | Paris, Lyon et Marseille découpées en arrondissements à l'INSEE | ~5 % de population non rattachée | Agrégation des arrondissements en phase 4 |
-| 4 | Communes nouvelles (fusions) avec des codes différents | 29 communes non rattachées | Correspondance via `donnees_communes_deleguees.csv` en phase 4 |
-| 5 | Signification du code « S » | Interprétation | À documenter |
+| 4 | Communes nouvelles (fusions) avec des codes différents | 29 communes non rattachées | Mesuré en phase 4 : 105 communes sur 34 895 (0,3 %) restent absentes, sous le seuil de 1 % ; listées en quarantaine |
+| 5 | Signification du code « S » | Interprétation | Résolu en phase 4 : « sans objet », exclu des taux |
 | 6 | Nombres et heures stockés en texte (`"55 %"`, `"12h01"`) | Calculs impossibles en l'état | Conversion en phase 4 |
 
 ---

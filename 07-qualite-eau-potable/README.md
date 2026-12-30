@@ -15,7 +15,7 @@ Où un exploitant ou une collectivité doit-il investir en priorité ?**
 | 1 — Validation des données | ✅ Terminée (18/12/2026) — **GO**, France 2023-2025 | [`docs/01-audit-donnees.md`](docs/01-audit-donnees.md) |
 | 2 — Cadrage fonctionnel | ✅ Terminée (20/12/2026) | [`docs/fonctionnel/`](docs/fonctionnel/) — cadrage, hypothèses, KPI, backlog, maquette, recette |
 | 3 — Conception technique | ✅ Terminée (29/12/2026) | [`docs/technique/architecture.md`](docs/technique/architecture.md) — architecture, modèle en constellation, conventions |
-| 4 — Ingestion et préparation | ⏳ À venir | `src/` |
+| 4 — Ingestion et préparation | 🔄 Sprint S1 terminé (30/12/2026) : pipeline et tests au vert | [`src/`](src/) — téléchargement, nettoyage, constellation, tests de qualité |
 | 5 — Analyse | ⏳ À venir | `docs/05-resultats-analyse.md` |
 | 6 — Modélisation avancée | ⏳ Si pertinent | |
 | 7 — Restitution | ⏳ À venir | `dashboard/` |
@@ -75,3 +75,18 @@ il ne reçoit donc que les tables finales.
 ├── dashboard/                    ← tableau de bord
 └── .gitignore
 ```
+
+## Reproduire
+
+Prérequis : Python 3.12, `pandas` et `pyarrow` (`python -m pip install pandas pyarrow`), le fichier INSEE
+[populations de référence](https://www.insee.fr/fr/statistiques/8680726) (`donnees_communes.csv`) dans `data-eau/ref/insee/`.
+Les données sont rangées hors du dépôt, dans `~/Dev/data-eau` (modifiable avec la variable d'environnement `DATA_EAU`).
+
+```
+python src/03_telecharger.py      # télécharge et vérifie 2023-2025 (~870 Mo)
+python src/04_staging.py          # CSV -> Parquet nettoyé
+python src/05_marts.py            # modèle en constellation
+python src/06_tests_qualite.py    # tests de qualité (code retour 1 en cas d'échec)
+```
+
+![Tests de qualité au vert](docs/images/phase4-tests-qualite.png)

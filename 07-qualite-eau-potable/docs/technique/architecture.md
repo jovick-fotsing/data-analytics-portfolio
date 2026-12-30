@@ -1,6 +1,6 @@
 # Architecture technique
 
-> Version 1.0 — validée le 29/12/2026. Références : `docs/fonctionnel/03-dictionnaire-kpi.md` (indicateurs K1 à K15), `docs/fonctionnel/06-plan-de-recette.md` (tests R01 à R20).
+> Version 1.1 — 30/12/2026 (v1.0 validée le 29/12 ; v1.1 : grain prélèvement × réseau, `fait_depassement` et `agg_analyses_limite` à la place de `fait_analyse_limite`, volumes mesurés). Références : `docs/fonctionnel/03-dictionnaire-kpi.md` (indicateurs K1 à K15), `docs/fonctionnel/06-plan-de-recette.md` (tests R01 à R20).
 
 **En une phrase :** Python télécharge et prépare les données en local, BigQuery stocke le modèle en étoile final et sert au contrôle en SQL, Power BI restitue.
 
@@ -57,54 +57,61 @@ flowchart LR
 - un projet GCP dédié au projet 07 est créé (`p07-qualite-eau`), séparé du projet 05 ;
 - les tables sont rechargées depuis les Parquet si elles expirent ; les vues expirent aussi après 60 jours, d'où leur code gardé dans `src/sql/` pour les recréer.
 
-## 3. Modèle de données : une constellation de deux étoiles
+## 3. Modèle de données : une constellation
 
-Deux tables de faits partagent les mêmes dimensions.
+Deux tables de faits et une table d'agrégats partagent les mêmes dimensions. Volumes mesurés le 30/12/2026 sur 2023-2025.
 
-| Table de faits | Grain (une ligne =) | Sert à | Volume estimé, 3 ans |
+| Table | Grain (une ligne =) | Sert à | Lignes |
 |---|---|---|---|
-| `fait_prelevement` | un prélèvement | K1 à K9, K11 à K13 ; hypothèses H1, H3, H4, H5 | ~500 000 lignes |
-| `fait_analyse_limite` | une analyse d'un paramètre soumis à une **limite de qualité** | K10, K14, K15 ; hypothèse H2 | quelques millions de lignes (environ 42 % des analyses en Haute-Garonne 2025 ont une limite) |
+| `fait_prelevement` | un prélèvement × un réseau | K1 à K9, K11 à K13 ; hypothèses H1, H3, H4, H5 | 1 229 865 (879 474 prélèvements distincts) |
+| `fait_depassement` | une analyse qui dépasse une **limite de qualité** × un réseau | paramètres en cause par réseau ; hypothèse H2 | 89 099 |
+| `agg_analyses_limite` | un paramètre × une région × un mois : nombre d'analyses avec limite, nombre de dépassements | K10 (taux de dépassement par paramètre), K14, K15 | 239 825 |
 
-Les volumes sont des ordres de grandeur, extrapolés depuis la Haute-Garonne ; ils seront mesurés en phase 4 (test R01).
+**Pourquoi « prélèvement × réseau » ?** La documentation officielle précise que les résultats sont rapportés à chaque réseau (UDI), même quand le prélèvement est fait en amont (station de traitement, captage) : un prélèvement à l'usine vaut pour tous les réseaux qu'elle alimente. 18,7 % des prélèvements sont ainsi rattachés à plusieurs réseaux. Les indicateurs par réseau utilisent toutes les lignes ; les totaux (France, région, portefeuille) comptent les **prélèvements distincts** (`DISTINCTCOUNT` / `COUNT(DISTINCT …)`).
 
-**Pourquoi pas une seule table au grain « analyse » ?**
-
-1. Presque tous les KPI se calculent par prélèvement. Au grain analyse, chaque taux demanderait de compter les prélèvements distincts, plus lent et source de double comptage dans Power BI.
-2. Les analyses sans limite de qualité ne servent à aucun indicateur sanitaire : les charger coûterait du quota BigQuery pour rien.
+**Pourquoi pas une table « une ligne par analyse » ?** Version 1.0 de ce document prévoyait `fait_analyse_limite` (toutes les analyses avec limite). La mesure a donné 20,9 millions d'analyses sur 3 ans, au lieu des « quelques millions » estimés : trop lourd pour le BigQuery gratuit (10 GiB à vie, tables rechargées tous les 60 jours) alors qu'aucun indicateur n'a besoin du détail des analyses conformes. Elle est remplacée par le détail des seuls dépassements et par une table d'agrégats. Les analyses conformes restent disponibles dans la couche staging, en local.
 
 ```mermaid
 erDiagram
     dim_date ||--o{ fait_prelevement : "date_key"
     dim_reseau ||--o{ fait_prelevement : "cd_reseau"
-    dim_date ||--o{ fait_analyse_limite : "date_key"
-    dim_reseau ||--o{ fait_analyse_limite : "cd_reseau"
-    dim_parametre ||--o{ fait_analyse_limite : "cd_parametre"
-    fait_prelevement ||--o{ fait_analyse_limite : "reference_prel"
+    dim_date ||--o{ fait_depassement : "date_key"
+    dim_reseau ||--o{ fait_depassement : "cd_reseau"
+    dim_parametre ||--o{ fait_depassement : "cd_parametre"
+    dim_parametre ||--o{ agg_analyses_limite : "cd_parametre"
     dim_reseau ||--o{ pont_reseau_commune : "cd_reseau"
     dim_commune ||--o{ pont_reseau_commune : "code_insee"
 
     fait_prelevement {
-        string reference_prel PK
-        int date_key FK
+        string reference_prel
         string cd_reseau FK
+        int date_key FK
+        bool mesure_bacterio
+        bool mesure_chimique
         bool nc_bacterio_limite
         bool nc_chimique_limite
-        bool nc_bacterio_reference
-        bool nc_chimique_reference
+        bool nc_chimique_derogation
         bool nc_sanitaire
         bool nc_fonctionnement
-        bool conclusion_s
+        bool preleve_en_amont
     }
-    fait_analyse_limite {
-        string reference_prel FK
-        int date_key FK
+    fait_depassement {
+        string reference_prel
         string cd_reseau FK
+        int date_key FK
         string cd_parametre FK
         float valeur
+        float limite_min
+        float limite_max
         string unite
-        float limite_qualite
-        bool depassement
+    }
+    agg_analyses_limite {
+        string cd_parametre FK
+        string region_code
+        string annee_mois
+        int nb_analyses
+        int nb_depassements
+        bool dans_portefeuille
     }
     dim_date {
         int date_key PK
@@ -118,23 +125,26 @@ erDiagram
         string nom_reseau
         int nb_communes
         float population_desservie
+        string region_code
         bool dans_portefeuille
-        string region_principale
         int nb_prelevements
+        bool donnees_suffisantes
     }
     dim_commune {
         string code_insee PK
         string nom_commune
         string departement
-        string region
+        string region_code
         int population
     }
     dim_parametre {
         string cd_parametre PK
         string libelle
+        string unite
         string famille
     }
     pont_reseau_commune {
+        int annee
         string cd_reseau FK
         string code_insee FK
         float poids_population
@@ -143,15 +153,16 @@ erDiagram
 
 ### Rôle de chaque table
 
-| Table | Une ligne = | Colonnes source (fichiers SISE-Eaux / INSEE) | Règles de gestion |
+| Table | Une ligne = | Colonnes source | Règles de gestion |
 |---|---|---|---|
-| `fait_prelevement` | un prélèvement distinct | PLV : `referenceprel`, `cdreseau`, `dateprel`, colonnes `plvconformite*` | Une seule ligne par `referenceprel` (PLV répète le prélèvement pour chaque commune) ; drapeaux vrai/faux d'après les codes C/N ; code S isolé dans `conclusion_s` |
-| `fait_analyse_limite` | une analyse d'un paramètre avec limite de qualité | RESULT : `referenceprel`, `cdparametresiseeaux`, `valtraduite`, `limitequal` | Seulement les lignes où `limitequal` est renseignée ; le format exact de `limitequal` (texte avec unité ?) sera vérifié en phase 4 |
+| `fait_prelevement` | un prélèvement × un réseau | PLV : `referenceprel`, `cdreseau`, `dateprel`, `cdreseauamont`, colonnes `plvconformite*` | Drapeaux vrai/faux d'après les codes : C conforme, N non conforme, **D (dérogation) compté non conforme** avec drapeau séparé, **S = sans objet** (paramètre non mesuré, exclu des taux) ; doublons prélèvement × réseau mis en quarantaine (4 lignes en 2025) |
+| `fait_depassement` | une analyse au-delà de sa limite × un réseau | RESULT : `referenceprel`, `cdparametresiseeaux`, `valtraduite`, `limitequal`, `referenceanl` | `limitequal` (texte, ex. « <=0,1 µg/L ») découpé en minimum, maximum et unité ; dépassement si valeur > maximum ou < minimum ; 0 incohérence d'unité constatée |
+| `agg_analyses_limite` | un paramètre × une région × un mois | calculée depuis RESULT et `dim_reseau` | Une analyse compte une fois par région, même si elle concerne plusieurs réseaux de la région ; les 18 réseaux sans région n'y figurent pas |
 | `dim_date` | un jour | calculée | Saison : été = juin à septembre, hiver = décembre à mars (hypothèse H4) |
-| `dim_reseau` | un réseau de distribution | DIS_COM_UDI : `cdreseau`, `nomreseau` ; calculs | `population_desservie` = K6 ; `dans_portefeuille` = au moins une commune desservie en Occitanie, Nouvelle-Aquitaine ou Auvergne-Rhône-Alpes ; `region_principale` = région où le réseau dessert le plus d'habitants (validé le 29/12/2026) |
-| `dim_commune` | une commune INSEE | INSEE : `COM`, `Commune`, `DEP`, `REG`, `PMUN` | Arrondissements de Paris, Lyon, Marseille regroupés ; communes déléguées rattachées à leur commune nouvelle |
-| `dim_parametre` | un paramètre analysé | RESULT : `cdparametresiseeaux`, `libmajparametre` | `famille` (bactéries, pesticides, nitrates, métaux, PFAS, autres) : règle de classement à construire en phase 4 |
-| `pont_reseau_commune` | un couple réseau × commune | DIS_COM_UDI : `cdreseau`, `inseecommune` | `poids_population` = 1 ÷ nombre de réseaux desservant la commune (répartition à parts égales, voir dictionnaire des KPI) |
+| `dim_reseau` | un réseau | COM_UDI, PLV, calculs | Population desservie = somme des parts (dernière année connue) ; région principale = région où le réseau dessert le plus d'habitants, sinon région du département gestionnaire (31 réseaux) ; 18 réseaux sans région |
+| `dim_commune` | une commune INSEE | INSEE : `COM`, `Commune`, `DEP`, `REG`, `PMUN` | Arrondissements de Paris, Lyon, Marseille regroupés ; 105 communes du fichier eau absentes de l'INSEE (0,3 %), listées en quarantaine |
+| `dim_parametre` | un paramètre | RESULT : `cdparametresiseeaux`, `cdparametre`, `libminparametre` | Famille par règles (mots entiers, sans accents, unité, seuil de 0,1 µg/L pour les pesticides) relues à la main : 5 erreurs corrigées en v2 |
+| `pont_reseau_commune` | une année × un réseau × une commune | COM_UDI | `poids_population` = 1 ÷ nombre de réseaux desservant la commune cette année-là |
 
 ### La table pont, expliquée simplement
 
@@ -171,22 +182,18 @@ Un réseau dessert plusieurs communes, et une commune peut être desservie par p
 | Projet GCP / dataset | `p07-qualite-eau` / `eau_marts`, région UE | |
 | Commits | un commit par livrable, message « Phase X : … » | `Phase 4 : ingestion et staging` |
 
-## 5. Organisation du code (prévue)
+## 5. Organisation du code
 
-```
-07-qualite-eau-potable/src/
-├── config.py               ← chemins, années, régions du portefeuille
-├── 01_audit_echantillon.py ← phase 1 (publié)
-├── 02_test_jointures.py    ← phase 1 (publié)
-├── 03_telecharger.py       ← ingestion : téléchargement + décompression → raw
-├── 04_staging.py           ← nettoyage → staging (Parquet)
-├── 05_marts.py             ← construction de l'étoile → marts (Parquet)
-├── 06_tests_qualite.py     ← tests R01 à R07
-├── 07_charger_bigquery.py  ← chargement des marts dans BigQuery
-└── sql/
-    ├── kpi_*.sql           ← vues des indicateurs
-    └── controle_*.sql      ← requêtes de vérification « par deux chemins »
-```
+| Script | Rôle | Durée mesurée |
+|---|---|---|
+| `config.py` | tous les réglages : dossiers, années, régions, règles métier | — |
+| `03_telecharger.py` | interroge l'API data.gouv.fr, télécharge, vérifie l'empreinte sha1, décompresse dans `raw/<année>/`, tient un manifeste | ~1 min (3 ZIP de ~290 Mo) |
+| `03b_inspecter_fichiers.py` | profilage : colonnes, codes réels, formats (ne modifie rien) | ~2 min |
+| `04_staging.py` | CSV → Parquet propre (`staging/`) | ~6 min (6,3 Go de CSV → 0,24 Go) |
+| `05_marts.py` | construction de la constellation (`marts/`), quarantaine | ~6 min (12,6 Mo) |
+| `06_tests_qualite.py` | tests R01 à R08, code retour 1 en cas d'échec | < 1 min |
+| `07_charger_bigquery.py` (à venir) | chargement des marts dans BigQuery | |
+| `sql/` (à venir) | vues des indicateurs et requêtes de contrôle | |
 
 ## 6. Tests de qualité par couche
 
@@ -197,9 +204,11 @@ Un réseau dessert plusieurs communes, et une commune peut être desservie par p
 | marts | réseaux de moins de 12 prélèvements exclus du score | R07 |
 | BigQuery → Power BI | chaque chiffre affiché = résultat de la requête de contrôle | R08 à R20 |
 
-## 7. Points à confirmer en phase 4
+## 7. Points confirmés en phase 4
 
-- Un prélèvement est-il toujours rattaché à un seul réseau (`cdreseau`) ?
-- Format exact de `limitequal` et de `valtraduite` (texte, nombre, unité séparée ?).
-- Règle de classement des paramètres en familles.
-- Volumes réels des deux tables de faits et taille dans BigQuery.
+| Question ouverte en phase 3 | Réponse (inspection et documentation officielle) |
+|---|---|
+| Un prélèvement est-il rattaché à un seul réseau ? | Non : 164 822 prélèvements sur 879 474 (18,7 %) le sont à plusieurs, car les résultats d'un prélèvement en amont valent pour chaque réseau alimenté |
+| Format de `valtraduite`, `limitequal` | `valtraduite` toujours numérique (« <0,05 » → 0) ; `limitequal` et `refqual` en texte (« <=0,1 µg/L », « >=6,5 et <=9 unité pH »), virgule ou point décimal, 0 texte illisible |
+| Codes de conformité | C, N, S (sans objet : paramètre non mesuré), D (conforme sous dérogation, chimie seulement) |
+| Volumes | ≈ 293 000 prélèvements et ≈ 12,7 millions d'analyses par an, dont ≈ 55 % avec une limite de qualité |

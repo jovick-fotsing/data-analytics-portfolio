@@ -24,7 +24,7 @@ Problèmes rencontrés au fil du projet : symptôme → cause → solution.
 |---|---|---|---|
 | 1 | Accents illisibles dans PowerShell (« qualitÃ© ») | Fichiers en UTF-8 lus avec un autre encodage | Lecture Python avec `encoding="utf-8"` ; `-Encoding UTF8` dans PowerShell |
 | 2 | Risque de perte des zéros en tête des codes (`001` → `1`) | Conversion automatique en nombre | Lecture de toutes les colonnes en texte (`dtype=str`) |
-| 3 | Plus de lignes que de prélèvements dans PLV (5 243 pour 3 586) | Un prélèvement est répété pour chaque commune desservie | Compter les `referenceprel` distincts |
+| 3 | Plus de lignes que de prélèvements dans PLV (5 243 pour 3 586) | Un prélèvement est répété pour chaque réseau qu'il concerne (première explication « par commune » fausse, corrigée en phase 4) | Compter les `referenceprel` distincts |
 | 4 | Colonnes très incomplètes (jusqu'à 73 % de vides) | Manquants structurels : réseau amont, seuils réglementaires absents pour certains paramètres | Documentés et conservés ; `libwebparametre` (100 % vide) supprimée |
 | 5 | 17,8 % de non-conformités « chimiques » qui semblaient alarmantes | Confusion entre limites de qualité (sanitaires) et références de qualité (fonctionnement) | Lecture séparée des deux familles, d'après les définitions officielles |
 | 6 | 0,09 % de communes introuvables à l'INSEE, mais 5 % de population non rattachée | Paris, Lyon, Marseille découpées en arrondissements à l'INSEE ; communes nouvelles | Correction prévue en phase 4 (agrégation des arrondissements, table des communes déléguées) |
@@ -57,3 +57,21 @@ Problèmes rencontrés au fil du projet : symptôme → cause → solution.
 | 4 | Un réseau peut desservir des communes de plusieurs régions | Relation réseau ↔ commune « plusieurs à plusieurs » | Table pont avec poids de population ; région principale = région où le réseau dessert le plus d'habitants |
 | 5 | Les vues BigQuery disparaissent aussi après 60 jours en mode Sandbox | Expiration par défaut des tables, vues et partitions | Code SQL des vues versionné dans `src/sql/` pour les recréer |
 | 6 | L'identifiant d'un projet GCP doit être unique au monde | Règle Google Cloud | Identifiant vérifié à la création (`p07-qualite-eau`, disponible) et noté pour le code |
+
+---
+
+## Phase 4 — Ingestion et préparation (sprint S1)
+
+| # | Problème | Cause | Solution |
+|---|---|---|---|
+| 1 | Adresse des fichiers de data.gouv.fr différente à chaque mise à jour | L'adresse contient la date de mise en ligne | Le script interroge l'API du jeu de données et cherche le fichier par son nom |
+| 2 | Risque de fichier téléchargé à moitié ou abîmé | Coupure réseau | Téléchargement dans un fichier `.part` renommé à la fin, contrôle de l'empreinte sha1 publiée et de l'intégrité du ZIP |
+| 3 | Documentation officielle illisible par l'outil d'assistance | Lecture automatique bloquée par le site | Téléchargement manuel du PDF |
+| 4 | Explication de la phase 1 fausse : un prélèvement n'est pas répété « par commune » mais « par réseau » | Hypothèse non vérifiée dans la documentation | Correction dans l'audit, le journal et le dictionnaire ; grain de `fait_prelevement` = prélèvement × réseau |
+| 5 | Code de conformité « D » inconnu (2 271 lignes) | Absent du dictionnaire | Documentation : « conforme sous dérogation » ; décision du sponsor de le compter non conforme, avec drapeau séparé |
+| 6 | Limites de qualité stockées en texte (« <=0,1 µg/L », « >=6,5 et <=9 unité pH ») | Format de la source | Découpage en minimum, maximum et unité ; contrôle de cohérence d'unité (0 écart) |
+| 7 | 2 couples prélèvement × réseau en double en 2025, avec des lignes différentes | Origine inconnue côté source | Mise en quarantaine (fichier à part), une seule ligne conservée |
+| 8 | 20,9 millions d'analyses avec limite, au lieu des « quelques millions » estimés | Estimation de la phase 3 trop basse | `fait_analyse_limite` remplacée par `fait_depassement` (89 099 lignes) et `agg_analyses_limite` (239 825 lignes) |
+| 9 | Paramètres mal classés (Fluopicolide en microbiologie, chlorure de vinyle en pesticides…) | Règles par fragment de mot (« COLI ») et accents | Relecture humaine, règles v2 (mots entiers, sans accents, famille Radioactivité) |
+| 10 | Test R08 en échec (détail 78 193 / agrégat 78 199) | Le test fusionnait deux analyses d'un même paramètre dans un même prélèvement | Clé de comptage = prélèvement + paramètre + référence d'analyse + valeur ; 9 analyses répétées trouvées, R08 au vert |
+| 11 | Mise à jour de pip refusée (« Accès refusé ») | Python installé pour tout l'ordinateur | Sans objet : pyarrow était déjà installé |
