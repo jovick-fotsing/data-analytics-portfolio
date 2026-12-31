@@ -80,4 +80,4 @@ il est listé à part, en « données insuffisantes ». S'il a des dépassements
 1. La population d'une commune desservie par plusieurs réseaux est répartie **à parts égales** entre ces réseaux (approximation : la répartition réelle n'est pas connue).
 2. Population municipale INSEE 2023, appliquée aux 3 années.
 3. Les seuils d'alerte sont **relatifs** (comparés à la moyenne France) plutôt qu'absolus, faute de cible officielle par réseau.
-4. Les coefficients du score (40 / 30 / 20 / 10) sont un choix métier validé par le sponsor ; une analyse de sensibilité sera faite en phase 5 (le top 10 change-t-il si on modifie les coefficients ?).
+4. Les coefficients du score (40 / 30 / 20 / 10) sont un choix métier validé par le sponsor ; une analyse de sensibilité a été faite le 31/12/2026 (voir l'annexe de `docs/05-resultats-analyse.md`) : le classement tient quand on déplace les poids des trois critères principaux, mais il dépend fortement du critère « fonctionnement », à revoir avec le sponsor.

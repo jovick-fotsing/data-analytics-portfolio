@@ -304,3 +304,38 @@ Ma prédiction : déjà rouge > orange seul > rien (juste), et un rapport « ora
   Le taux global de références (toutes familles) ne doit pas servir d'alerte.
 - **Impact** : le niveau 2 repère environ 3 900 réseaux en France (19 % des réseaux suivis) que les voyants rouges ne signalaient pas encore. Il permet d'y programmer un contrôle et un entretien avant l'apparition d'une contamination.
 - **Limite** : le signal est établi sur une seule bascule (2023 vers 2024-2025). Il faudra le revérifier quand les données 2026 seront publiées. Il montre une association dans le temps, pas une cause : l'orange signale un réseau qui se fragilise, il ne provoque pas la contamination.
+
+---
+
+## Annexe — Le score de priorité est-il solide ? (analyse de sensibilité)
+
+**Question** : le score K12 classe les réseaux du portefeuille avec des poids choisis par le sponsor (gravité 40, population 30, répétition 20, fonctionnement 10). Si on change ces poids, le top 10 change-t-il beaucoup ?
+
+**Mes prédictions** : 6 à 8 réseaux gardés dans le top 10 avec des poids égaux (juste : 6) ; le retrait du critère « fonctionnement » serait le scénario le plus perturbant (juste).
+
+**Méthode** : les 4 rangs centiles du score restent les mêmes, seuls les poids changent. 9 449 réseaux classés, 6 scénarios. Requêtes : [`analyses/sensibilite_score.sql`](../analyses/sensibilite_score.sql) et [`analyses/sensibilite_score_detail.sql`](../analyses/sensibilite_score_detail.sql).
+
+| Scénario | Réseaux du top 10 gardés | Pire rang d'un réseau du top 10 | Réseaux du top 50 gardés |
+|---|---|---|---|
+| Référence 40/30/20/10 | 10 | 10 | 50 |
+| Plus de gravité 50/25/15/10 | 9 | 13 | 41 |
+| Plus de population 35/40/15/10 | 8 | 16 | 42 |
+| Plus de répétition 35/25/30/10 | 10 | 10 | 47 |
+| **Sans fonctionnement 45/33/22/0** | **2** | **46** | **32** |
+| Poids égaux 25/25/25/25 | 6 | 34 | 26 |
+
+![Sensibilité du score](images/phase7-sensibilite-score.png)
+
+![Rang du top 10 dans chaque scénario](images/phase7-sensibilite-detail.png)
+
+**Ce que j'en retiens**
+
+- Le score est **solide** quand on déplace 5 à 10 points entre les trois critères principaux : 8 à 10 réseaux restent dans le top 10, et aucun ne descend sous le 16e rang.
+- Il est en revanche **très sensible au critère « fonctionnement »**. Ce critère ne pèse que 10 points, mais en tête de classement beaucoup de réseaux ont des notes proches sur les trois autres : c'est lui qui les départage. Sans lui, seuls 2 réseaux du top 10 restent, et le 10e tombe au 46e rang.
+- Or H5 a montré que le taux global de références (ce critère) n'annonce pas les dépassements sanitaires. Le top 10 actuel est donc en partie décidé par un critère que mon analyse a disqualifié.
+- Un seul réseau (011004114, Quartier Saint-Jean, Occitanie) reste dans le top 10 dans les 6 scénarios.
+
+**Piège évité** : chercher les poids qui donnent un classement stable ou qui arrangent. Les poids sont une décision métier ; le rôle de l'analyse est de montrer au sponsor de quoi dépend le classement, pas de choisir à sa place.
+
+**Recommandation** : revoir le critère « fonctionnement » avec le sponsor avant de construire la page « Où agir », en lui présentant le top 10 actuel et le top 10 sans ce critère, avec la preuve de H5.
+

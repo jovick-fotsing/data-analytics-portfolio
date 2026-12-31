@@ -96,3 +96,10 @@ Problèmes rencontrés au fil du projet : symptôme → cause → solution.
 | 10 | Rapport d'annonce de H5c (4,12) gonflé | Le groupe « orange » contenait des réseaux qui avaient déjà dépassé une limite | Trois groupes séparés (déjà rouge, orange seul, rien) dans H5d : il reste 2,2 |
 | 11 | Rapport de 1,81 chez les grands réseaux, sous le seuil de 2 | 275 réseaux seulement et des taux très bas (0,18 % contre 0,10 %) | Pas d'exception tirée de ce chiffre ; signalé comme fragile |
 
+## Phase 7 — Restitution
+
+| # | Problème | Cause | Solution |
+|---|---|---|---|
+| 1 | Analyse de sensibilité du score prévue en phase 5 dans le dictionnaire, mais oubliée | Point noté dans les hypothèses du dictionnaire, pas dans le backlog | Repérée à la relecture, faite avant de construire la page « Où agir » |
+| 2 | Erreur BigQuery « Correlated subqueries that reference other tables are not supported » | Sous-requête `(SELECT COUNT(*) FROM reference)` placée dans le SELECT d'une requête groupée | Calcul déplacé dans une étape à part (`total`), jointe avec `CROSS JOIN` |
+
