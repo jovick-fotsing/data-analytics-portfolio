@@ -31,7 +31,8 @@
 | US3.1 | **En tant que** directeur régional, **je veux** suivre chaque mois le taux de non-conformité sanitaire de ma région comparé à la moyenne nationale, **afin de** savoir si ma région décroche. | Étant donné que je filtre sur ma région, quand je regarde la courbe mensuelle 2023-2025, alors je vois K4 de ma région et la moyenne France, et un mois au-dessus de 2 × la moyenne France apparaît en rouge. | Must | S3 |
 | US3.2 | **En tant que** directeur régional, **je veux** la liste des réseaux de ma région en alerte sanitaire, **afin de** déclencher une action rapide de l'exploitation, même sur un petit réseau. | Étant donné que je filtre sur ma région, quand j'ouvre la page « Alertes », alors je vois tous les réseaux avec K13 = oui, quelle que soit leur taille, avec le nombre de mois en dépassement et les communes desservies. | Must | S3 |
 | US3.3 | **En tant que** directeur régional, **je veux** voir quels paramètres causent les dépassements dans ma région, **afin de** savoir quel type de traitement prévoir. | Étant donné que je filtre sur ma région, quand j'ouvre le détail des dépassements, alors je vois les paramètres classés par nombre de dépassements de limites (bactéries, pesticides, nitrates…). | Should | S3 |
-| US3.4 | **En tant que** directeur régional, **je veux** voir à quelle période de l'année les dépassements bactériologiques sont les plus fréquents, **afin de** renforcer la surveillance au bon moment. | Étant donné les 3 années, quand j'ouvre la page « Quand agir », alors je vois le taux K2 par mois de l'année (janvier à décembre, 3 ans cumulés). | Should | S3 |
+| US3.4 | **En tant que** directeur régional, **je veux** voir à quelle période de l'année les dépassements bactériologiques sont les plus fréquents, **afin de** renforcer la surveillance au bon moment. | Étant donné les 3 années, quand j'ouvre la page « Quand agir », alors je vois le taux K2 par mois de l'année (janvier à décembre, 3 ans cumulés), avec la période à risque **juin à octobre** mise en évidence *(période corrigée le 31/12/2026 après l'analyse H4 : pic en septembre-octobre)*. | Should | S3 |
+| US3.5 | **En tant que** directeur régional, **je veux** le niveau d'alerte bactériologique de chaque réseau de ma région (rouge, orange seul, normal), **afin de** programmer contrôles et entretien avant que les dépassements n'arrivent. *(ajoutée le 31/12/2026 après l'analyse H5d)* | Étant donné que je filtre sur ma région et une année, quand j'ouvre la page « Alertes », alors je vois le nombre de réseaux par niveau K16 et la liste des réseaux « orange » (avec leurs habitants), triée par population. | Should | S3 |
 
 ## Epic 4 — Anticiper
 
@@ -53,7 +54,7 @@ Rythme réel : 9 à 10 h par semaine. Un sprint ≈ 1 à 2 semaines.
 |---|---|---|---|
 | S1 | US1.1, US1.2, US1.3 | Phases 3 et 4 (conception, ingestion) | Tables propres dans BigQuery, tests au vert |
 | S2 | Calcul des indicateurs K1 à K13, test des hypothèses H1 à H5 | Phase 5 (analyse) | Résultats chiffrés, synthèse d'analyse |
-| S3 | US2.1 à US2.3, US3.1 à US3.4 | Phase 7 (restitution) | Tableau de bord Power BI V1 |
+| S3 | US2.1 à US2.3, US3.1 à US3.5 | Phase 7 (restitution) | Tableau de bord Power BI V1 |
 | S4 | US2.4, US4.1, recette | Phase 7 (fin) | Note de synthèse, page PFAS, recette passée |
 
 ## Définition de « terminé »

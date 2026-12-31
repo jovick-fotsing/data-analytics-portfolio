@@ -49,6 +49,7 @@ Familles (définitions officielles, sante.fr) :
 | K13 | **Alerte sanitaire** | Réseau signalé quelle que soit sa taille | `K9 ≥ 3` | Réseau | Oui / non |
 | K14 | Couverture PFAS 2026 | Part des réseaux ayant au moins une analyse de la somme des 20 PFAS | `réseaux analysés ÷ réseaux du périmètre` | Périmètre, 2026 | — |
 | K15 | Dépassement PFAS 2026 | Part des prélèvements analysés dépassant 0,1 µg/L pour la somme des 20 PFAS | `prélèvements > 0,1 µg/L ÷ prélèvements analysés` (paramètre `SPFAS`, « Somme de 20 substances perfluoroalkylées ») | Réseau, 2026 | Tout dépassement |
+| K16 | **Niveau d'alerte bactériologique** *(ajouté le 31/12/2026 après l'analyse H5d)* | Niveau de vigilance d'un réseau pour l'année suivante, d'après ses résultats bactériologiques de l'année | `Rouge` si au moins un dépassement de limite bactériologique dans l'année ; sinon `Orange` si au moins un dépassement de référence bactériologique ; sinon `Normal` | Réseau × année civile | Rouge = priorité 1 (risque l'année suivante ≈ 7 fois celui d'un réseau « Normal ») ; Orange = priorité 2 (≈ 2 fois) |
 
 ## 4. Score de priorité (K12)
 

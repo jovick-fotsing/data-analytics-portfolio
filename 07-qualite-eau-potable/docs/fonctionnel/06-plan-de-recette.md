@@ -33,10 +33,11 @@
 | R14 | US3.1 | Repérer un mois où le taux régional dépasse 2 × France | Ce mois apparaît en rouge, et seulement lui | À faire |
 | R15 | US3.2 | Ouvrir la page 3 sur une région | Tous les réseaux avec K9 ≥ 3 sont listés, **y compris les plus petits** (vérifier un réseau < 500 habitants s'il existe) | À faire |
 | R16 | US3.3 | Ouvrir les paramètres en cause | La somme des barres = nombre total de dépassements de limites de la région | À faire |
-| R17 | US3.4 | Ouvrir la page 4 | 12 colonnes (janvier à décembre) ; les mois de juin à septembre sont mis en évidence | À faire |
+| R17 | US3.4 | Ouvrir la page 4 | 12 colonnes (janvier à décembre) ; les mois de juin à octobre sont mis en évidence | À faire |
 | R18 | US4.1 | Ouvrir la page 5 | L'avertissement « non mesuré ≠ absent » est visible ; K14 entre 0 et 100 % | À faire |
 | R19 | Toutes | Choisir une région sans donnée pour une année (si le cas existe) | Message « pas de donnée » plutôt qu'une case vide ou un 0 trompeur | À faire |
 | R20 | Toutes | Relire chaque page | Aucun nombre sans taux ou sans point de comparaison ; rouge réservé aux limites, orange aux références | À faire |
+| R21 | US3.5 | Ouvrir la page 3 sur une région et une année | Rouge + orange seul + normal = nombre de réseaux suivis de la région ; un réseau avec un dépassement de limite bactério dans l'année est classé rouge, jamais orange (requête de contrôle) | À faire |
 
 ## C. Suivi des anomalies
 

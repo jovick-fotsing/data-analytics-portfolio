@@ -48,7 +48,7 @@
 └──────────────────────────────────────────────────────────────────────┘
 ```
 
-## Page 3 — Alertes sanitaires (directeurs régionaux) · US3.1, US3.2, US3.3
+## Page 3 — Alertes sanitaires (directeurs régionaux) · US3.1, US3.2, US3.3, US3.5
 
 ```
 ┌──────────────────────────────────────────────────────────────────────┐
@@ -62,6 +62,10 @@
 │ réseau · communes desservies · habitants · mois en dépassement (K9)   │
 ├──────────────────────────────────────────────────────────────────────┤
 │ PARAMÈTRES EN CAUSE DANS MA RÉGION (barres, dépassements de limites)  │
+├──────────────────────────────────────────────────────────────────────┤
+│ VIGILANCE BACTÉRIO POUR L'ANNÉE SUIVANTE (K16, ajouté après H5d)      │
+│ [ Rouge : xx ]  [ Orange seul : xx ]  [ Normal : xx ] réseaux         │
+│ Liste des réseaux « orange » : réseau · habitants (tri décroissant)   │
 └──────────────────────────────────────────────────────────────────────┘
 ```
 
@@ -72,7 +76,7 @@
 │ [Région ▼]                                                            │
 ├──────────────────────────────────────────────────────────────────────┤
 │ TAUX BACTÉRIOLOGIQUE (K2) PAR MOIS DE L'ANNÉE (janv. → déc., 3 ans)   │
-│ (colonnes ; été juin-sept. mis en évidence — hypothèse H4)            │
+│ (colonnes ; juin à octobre mis en évidence — résultat H4)             │
 ├──────────────────────────────────────────────────────────────────────┤
 │ Phrase clé : « Le taux d'été est x fois celui de l'hiver »            │
 └──────────────────────────────────────────────────────────────────────┘
