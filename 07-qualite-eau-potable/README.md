@@ -16,9 +16,21 @@ Où un exploitant ou une collectivité doit-il investir en priorité ?**
 | 2 — Cadrage fonctionnel | ✅ Terminée (20/12/2026) | [`docs/fonctionnel/`](docs/fonctionnel/) — cadrage, hypothèses, KPI, backlog, maquette, recette |
 | 3 — Conception technique | ✅ Terminée (29/12/2026) | [`docs/technique/architecture.md`](docs/technique/architecture.md) — architecture, modèle en constellation, conventions |
 | 4 — Ingestion et préparation | ✅ Terminée (30/12/2026) | [`src/`](src/) — téléchargement, nettoyage, constellation, tests de qualité, chargement BigQuery, vues SQL |
-| 5 — Analyse | ⏳ À venir | `docs/05-resultats-analyse.md` |
+| 5 — Analyse | ✅ Terminée (31/12/2026) — 5 hypothèses testées | [`docs/05-resultats-analyse.md`](docs/05-resultats-analyse.md) — requêtes dans [`analyses/`](analyses/) |
 | 6 — Modélisation avancée | ⏳ Si pertinent | |
 | 7 — Restitution | ⏳ À venir | `dashboard/` |
+
+## Premiers résultats (France, 2023-2025)
+
+- Les réseaux de **moins de 500 habitants** ont un taux de non-conformité bactériologique d'environ **30 fois** celui des réseaux de plus de 10 000 habitants (5,21 % contre 0,17 %).
+- **Bactéries et pesticides** expliquent **80,5 %** des prélèvements non conformes.
+- À taille de réseau égale, le portefeuille du scénario (Occitanie, Nouvelle-Aquitaine, Auvergne-Rhône-Alpes) fait **47 % de mieux** que le reste de la France : le taux brut cachait une partie de cet avantage.
+- L'été est **presque 3 fois** plus à risque que l'hiver en bactériologie, avec un pic en **septembre-octobre**.
+- Un dépassement de **référence** bactériologique, sans dépassement de limite, **double** le risque de dépassement de limite les deux années suivantes : base d'une alerte précoce à 3 niveaux.
+
+Méthode, chiffres et limites : [`docs/05-resultats-analyse.md`](docs/05-resultats-analyse.md).
+
+![Rapport été / hiver](docs/images/phase5-h4-ete-hiver.png)
 
 ## Pourquoi ce sujet
 
@@ -66,12 +78,14 @@ il ne reçoit donc que les tables finales.
 ├── docs/
 │   ├── 00-etude-marche.md        ← phase 0
 │   ├── 01-audit-donnees.md       ← phase 1 (décision GO)
+│   ├── 05-resultats-analyse.md   ← phase 5 (5 hypothèses)
 │   ├── phase0/                   ← offres analysées et fréquences des compétences
 │   ├── fonctionnel/              ← cadrage, KPI, backlog, maquette, recette
 │   ├── technique/                ← architecture, modèle de données
 │   ├── images/                   ← captures d'écran
 │   └── journal-technique.md      ← problèmes rencontrés et solutions
-├── src/                          ← code Python et SQL (01_audit_echantillon.py, 02_test_jointures.py)
+├── src/                          ← code Python (téléchargement → tests → chargement) et vues SQL (src/sql/)
+├── analyses/                     ← requêtes SQL de l'analyse (une par hypothèse)
 ├── dashboard/                    ← tableau de bord
 └── .gitignore
 ```

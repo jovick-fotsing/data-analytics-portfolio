@@ -62,8 +62,8 @@
 
 | Hypothèse | Résultat | Chiffre clé | Conséquence pour la priorisation |
 |---|---|---|---|
-| H1 | — | — | — |
-| H2 | — | — | — |
-| H3 | — | — | — |
-| H4 | — | — | — |
-| H5 | — | — | — |
+| H1 | Confirmée | 5,21 % de non-conformité bactériologique sous 500 hab. contre 0,17 % au-dessus de 10 000 hab. (rapport ≈ 30) | La taille du réseau est le premier critère de ciblage |
+| H2 | Confirmée | Bactéries ou pesticides dans 80,5 % des prélèvements non conformes | Deux familles à suivre en priorité |
+| H3 | Rejetée | À taille égale, le portefeuille fait 47 % de mieux que le reste de la France (3,43 % contre 6,42 %) | Présenter des chiffres standardisés ; effort sur les petits réseaux du portefeuille |
+| H4 | Confirmée | Été 2,69 % contre hiver 0,92 % (rapport 2,93), pic en septembre-octobre | Renforcer les contrôles des petits réseaux de juin à octobre |
+| H5 | Rejetée telle que formulée, nuancée (H5c, H5d) | Toutes familles : rapport 1,27, quasi nul à taille égale. Bactériologie : un voyant orange seul en 2023 → 2,2 fois plus de dépassements de limites en 2024-2025 | Alerte bactériologique à 3 niveaux (rouge, orange seul, rien) à proposer au backlog ; pas d'alerte sur le taux global de références |

@@ -79,3 +79,20 @@ Problèmes rencontrés au fil du projet : symptôme → cause → solution.
 | 13 | Tables et vues supprimées automatiquement au bout de 60 jours (Sandbox) | Règle du mode gratuit | Rechargement par script ; code SQL des vues versionné dans `src/sql/` |
 | 14 | Résultats BigQuery impossibles à lire en tableau Python | Module `db-dtypes` manquant | `python -m pip install db-dtypes` |
 | 15 | Poids du score et liste des régions recopiés dans le SQL | Risque d'écart entre Python et SQL | Valeurs `{entre accolades}` dans les fichiers SQL, remplies depuis `config.py` |
+
+## Phase 5 — Analyse
+
+| # | Problème | Cause | Solution |
+|---|---|---|---|
+| 1 | Les pesticides pèsent 59,7 % des analyses non conformes mais 49,8 % des prélèvements non conformes | Un même prélèvement peut dépasser la limite pour plusieurs pesticides à la fois | Unité de comptage fixée au prélèvement (ce qu'une personne boit), le décompte par analyse reste en complément |
+| 2 | Population totale par classe de taille à 69,3 millions au lieu de 68,0 | `dim_reseau` garde la population de la dernière année connue de chaque réseau | Écart de 2 % documenté comme limite ; les totaux officiels viennent du contrôle R06 |
+| 3 | Taux bruts du portefeuille et du reste de la France pas comparables | Les deux périmètres n'ont pas la même part de petits réseaux | Standardisation directe sur la structure de tailles de la France entière (H3) |
+| 4 | Comparaisons d'une année sur l'autre faussées pour les pesticides | Des métabolites (chloridazone, chlorothalonil) ont été ajoutés au contrôle en 2022-2023 : on ne trouve que ce qu'on cherche | Pas de conclusion sur une « hausse des pesticides » ; limite écrite dans H2 |
+| 5 | Le pic bactériologique tombe en septembre-octobre, hors de l'« été » défini en phase 2 (juin à septembre) | Découpage des saisons fixé avant de voir les données | Seuil d'origine conservé pour le verdict ; période à risque réelle (juin à novembre) indiquée dans la recommandation |
+| 6 | Graphique BigQuery illisible pour la courbe mensuelle | Volumes (60 000) et taux (3 %) sur le même axe | Capture du tableau à la place ; vraie courbe prévue dans Power BI |
+| 7 | H5 : aucun lien entre références et limites, et même un lien inversé chez les réseaux moyens | Limites dépassées souvent dues aux pesticides (ressource), qui n'ont pas de référence associée | Test refait en bactériologie seule (H5c) |
+| 8 | H5c : rapport de 35 sur la même période | Un même prélèvement contaminé déclenche souvent référence et limite à la fois | Test « avant → après » : groupes sur 2023, résultat sur 2024-2025 |
+| 9 | Médiane des références bactériologiques à 0 % en 2023 | Plus de la moitié des réseaux n'a aucun dépassement de référence | Groupe A lu comme « au moins un dépassement » et effectifs affichés pour chaque groupe |
+| 10 | Rapport d'annonce de H5c (4,12) gonflé | Le groupe « orange » contenait des réseaux qui avaient déjà dépassé une limite | Trois groupes séparés (déjà rouge, orange seul, rien) dans H5d : il reste 2,2 |
+| 11 | Rapport de 1,81 chez les grands réseaux, sous le seuil de 2 | 275 réseaux seulement et des taux très bas (0,18 % contre 0,10 %) | Pas d'exception tirée de ce chiffre ; signalé comme fragile |
+
