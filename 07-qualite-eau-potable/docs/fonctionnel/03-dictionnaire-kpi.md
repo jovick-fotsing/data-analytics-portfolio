@@ -58,12 +58,14 @@ Chaque réseau du portefeuille reçoit une note de 0 à 100 par critère, égale
 
 | Critère | Indicateur | Coefficient |
 |---|---|---|
-| Gravité sanitaire | K4 (taux de non-conformité sanitaire, 2023-2025) | **40** |
-| Habitants concernés | K6 (population desservie) | **30** |
-| Répétition | K9 (mois avec dépassement, sur 36) | **20** |
-| Signal de fonctionnement | K5 (taux de non-conformité de fonctionnement) | **10** |
+| Gravité sanitaire | K4 (taux de non-conformité sanitaire, 2023-2025) | **45** *(40 avant le 31/12/2026)* |
+| Habitants concernés | K6 (population desservie) | **33** *(30)* |
+| Répétition | K9 (mois avec dépassement, sur 36) | **22** *(20)* |
+| ~~Signal de fonctionnement~~ | K5 (taux de non-conformité de fonctionnement) | **0** *(10) — retiré, décision D11* |
 
-`Score = 0,40 × centile(K4) + 0,30 × centile(K6) + 0,20 × centile(K9) + 0,10 × centile(K5)`
+`Score = 0,45 × centile(K4) + 0,33 × centile(K6) + 0,22 × centile(K9)`
+
+**Décision du 31/12/2026 (D11, sponsor)** : le critère « fonctionnement » est retiré et ses 10 points sont répartis sur les trois autres en gardant leurs proportions. Raisons : H5 a montré que le taux global de références n'annonce pas les dépassements sanitaires, et l'analyse de sensibilité a montré que ce critère départageait pourtant le top 10. Le signal utile (alerte bactériologique K16) reste suivi sur la page « Alertes ».
 
 **Règle de robustesse :** un réseau avec **moins de 12 prélèvements sur 2023-2025** n'est pas classé (son taux serait trop instable) ;
 il est listé à part, en « données insuffisantes ». S'il a des dépassements de limites, il reste visible dans la liste d'alerte sanitaire (K13).
@@ -80,4 +82,4 @@ il est listé à part, en « données insuffisantes ». S'il a des dépassements
 1. La population d'une commune desservie par plusieurs réseaux est répartie **à parts égales** entre ces réseaux (approximation : la répartition réelle n'est pas connue).
 2. Population municipale INSEE 2023, appliquée aux 3 années.
 3. Les seuils d'alerte sont **relatifs** (comparés à la moyenne France) plutôt qu'absolus, faute de cible officielle par réseau.
-4. Les coefficients du score (40 / 30 / 20 / 10) sont un choix métier validé par le sponsor ; une analyse de sensibilité a été faite le 31/12/2026 (voir l'annexe de `docs/05-resultats-analyse.md`) : le classement tient quand on déplace les poids des trois critères principaux, mais il dépend fortement du critère « fonctionnement », à revoir avec le sponsor.
+4. Les coefficients du score sont un choix métier du sponsor : 40 / 30 / 20 / 10 en phase 2, puis 45 / 33 / 22 / 0 depuis le 31/12/2026, après l'analyse de sensibilité (annexe de `docs/05-resultats-analyse.md`) : le classement tient quand on déplace les poids des trois critères principaux, mais il dépendait fortement du critère « fonctionnement », disqualifié par H5.

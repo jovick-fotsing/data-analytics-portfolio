@@ -102,4 +102,5 @@ Problèmes rencontrés au fil du projet : symptôme → cause → solution.
 |---|---|---|---|
 | 1 | Analyse de sensibilité du score prévue en phase 5 dans le dictionnaire, mais oubliée | Point noté dans les hypothèses du dictionnaire, pas dans le backlog | Repérée à la relecture, faite avant de construire la page « Où agir » |
 | 2 | Erreur BigQuery « Correlated subqueries that reference other tables are not supported » | Sous-requête `(SELECT COUNT(*) FROM reference)` placée dans le SELECT d'une requête groupée | Calcul déplacé dans une étape à part (`total`), jointe avec `CROSS JOIN` |
-
+| 3 | Le top 10 du score dépendait d'un critère disqualifié par H5 (sans lui, 8 réseaux sur 10 changent) | Critère à faible poids mais qui départage des réseaux aux notes proches | Proposition au sponsor, décision D11 (poids 45 / 33 / 22), vérification que les 8 réseaux sortants restent en alerte K13 |
+| 4 | Nouveaux poids saisis dans `config.py` mais vue BigQuery inchangée | La vue est générée par `08_creer_vues.py` à partir de `config.py` | Relance du script ; le nouveau top 10 s'affiche en fin d'exécution |

@@ -29,7 +29,7 @@
 | R10 | US3.1 | Choisir Occitanie puis l'année 2024 | K4 = valeur Occitanie 2024 ; France = valeur France 2024 | À faire |
 | R11 | US2.2 | Ouvrir la page 1 | K7 = somme des populations des communes distinctes concernées (requête de contrôle) ; K8 ≤ 100 % | À faire |
 | R12 | US2.3 | Ouvrir la page 2 | 10 réseaux, triés par score décroissant, scores entre 0 et 100, identiques au calcul de contrôle | À faire |
-| R13 | US2.3 | Survoler la 1re barre du top 10 | Les 4 notes de critères s'affichent ; 0,4 × n1 + 0,3 × n2 + 0,2 × n3 + 0,1 × n4 = score affiché | À faire |
+| R13 | US2.3 | Survoler la 1re barre du top 10 | Les 3 notes de critères s'affichent ; 0,45 × n1 + 0,33 × n2 + 0,22 × n3 = score affiché *(poids modifiés le 31/12/2026, décision D11)* | À faire |
 | R14 | US3.1 | Repérer un mois où le taux régional dépasse 2 × France | Ce mois apparaît en rouge, et seulement lui | À faire |
 | R15 | US3.2 | Ouvrir la page 3 sur une région | Tous les réseaux avec K9 ≥ 3 sont listés, **y compris les plus petits** (vérifier un réseau < 500 habitants s'il existe) | À faire |
 | R16 | US3.3 | Ouvrir les paramètres en cause | La somme des barres = nombre total de dépassements de limites de la région | À faire |

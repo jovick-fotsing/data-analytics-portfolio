@@ -45,7 +45,8 @@ Le besoin est porté par **AquaNova**, un exploitant d'eau **fictif** imaginé p
 Son comité de direction doit choisir, pour 2027, la dizaine de réseaux où investir en priorité.
 
 - **5 hypothèses testables**, avec leurs seuils fixés avant de regarder les données : [`02-questions-analytiques.md`](docs/fonctionnel/02-questions-analytiques.md)
-- **16 indicateurs** définis précisément (le 16e, une alerte bactériologique à 3 niveaux, est né de l'analyse), dont un score de priorité sur 100 (gravité sanitaire, habitants, répétition, signaux de fonctionnement) : [`03-dictionnaire-kpi.md`](docs/fonctionnel/03-dictionnaire-kpi.md)
+- **16 indicateurs** définis précisément (le 16e, une alerte bactériologique à 3 niveaux, est né de l'analyse), dont un score de priorité sur 100 (gravité sanitaire, habitants, répétition ; le critère « fonctionnement » a été retiré après l'analyse) : [`03-dictionnaire-kpi.md`](docs/fonctionnel/03-dictionnaire-kpi.md)
+- **12 décisions** tracées dans un [registre](docs/fonctionnel/07-registre-decisions.md)
 - **17 user stories** en 4 sprints, **5 pages** de tableau de bord, **21 tests** de recette : [`04-backlog.md`](docs/fonctionnel/04-backlog.md), [`05-maquette.md`](docs/fonctionnel/05-maquette.md), [`06-plan-de-recette.md`](docs/fonctionnel/06-plan-de-recette.md)
 
 ## Données

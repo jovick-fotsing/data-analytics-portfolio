@@ -47,11 +47,11 @@ REGIONS_PORTEFEUILLE = {
 
 # --- Règles du dictionnaire des KPI (docs/fonctionnel/03-dictionnaire-kpi.md) ---
 MIN_PRELEVEMENTS_SCORE = 12          # en dessous : « données insuffisantes »
-POIDS_SCORE = {                      # total = 100
-    "gravite_sanitaire": 40,
-    "population": 30,
-    "repetition": 20,
-    "fonctionnement": 10,
+POIDS_SCORE = {                      # total = 100 — décision D11 du 31/12/2026 (docs/fonctionnel/07-registre-decisions.md)
+    "gravite_sanitaire": 45,         # avant : 40
+    "population": 33,                # avant : 30
+    "repetition": 22,                # avant : 20
+    "fonctionnement": 0,             # avant : 10 — retiré (H5 + analyse de sensibilité)
 }
 SEUIL_ALERTE_MOIS = 3                # alerte sanitaire si >= 3 mois avec dépassement de limite
 CODES_NON_CONFORMES_CHIMIQUE = ["N", "D"]   # D (conforme sous dérogation) compté non conforme : décision du 29/12/2026

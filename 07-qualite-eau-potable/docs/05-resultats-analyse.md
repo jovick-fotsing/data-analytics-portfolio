@@ -339,3 +339,16 @@ Ma prédiction : déjà rouge > orange seul > rien (juste), et un rapport « ora
 
 **Recommandation** : revoir le critère « fonctionnement » avec le sponsor avant de construire la page « Où agir », en lui présentant le top 10 actuel et le top 10 sans ce critère, avec la preuve de H5.
 
+**Décision du sponsor (31/12/2026)** : le critère « fonctionnement » est retiré du score, nouveaux poids 45 / 33 / 22 (décision D11 du [registre des décisions](fonctionnel/07-registre-decisions.md)). Condition posée : vérifier que les réseaux qui sortent du top 10 restent visibles sur la page « Alertes ».
+
+**Vérification de la condition du sponsor** ([`analyses/verif_sortants_top10.sql`](../analyses/verif_sortants_top10.sql)) :
+
+- Les **8 réseaux qui sortent** du top 10 sont tous en alerte sanitaire K13 (de 7 à 31 mois avec dépassement sur 36) : ils restent tous visibles sur la page « Alertes ». Condition remplie.
+- Les **8 réseaux qui entrent** sont eux aussi tous en alerte K13 (13 à 20 mois avec dépassement).
+- Effet de bord intéressant : l'ancien top 10 comptait 5 réseaux de l'Aveyron, le nouveau n'en compte plus aucun ; la Nouvelle-Aquitaine passe de 2 à 5 réseaux. La concentration aveyronnaise venait donc en grande partie du critère « fonctionnement ».
+- Seuls 2 réseaux restent dans le top 10 avec les deux pondérations : Quartier Saint-Jean (1er) et Saint-Quentin-la-Poterie (5e, puis 3e).
+
+![Nouveau top 10 (45/33/22)](images/phase7-vues-score-45-33-22.png)
+
+![Réseaux qui sortent et qui entrent](images/phase7-verif-sortants.png)
+
