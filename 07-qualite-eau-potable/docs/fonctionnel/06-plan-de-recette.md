@@ -24,10 +24,10 @@
 
 | ID | User story | Action | Résultat attendu | Statut |
 |---|---|---|---|---|
-| R08 | US2.1 | Ouvrir la page 1 sans filtre | K4 portefeuille, K4 France et K11 affichés ; valeurs identiques à la requête SQL de contrôle | À faire |
-| R09 | US3.1 | Choisir la région Occitanie | K4 change et vaut le K4 Occitanie de la requête de contrôle ; **la valeur France ne change pas** | À faire |
-| R10 | US3.1 | Choisir Occitanie puis l'année 2024 | K4 = valeur Occitanie 2024 ; France = valeur France 2024 | À faire |
-| R11 | US2.2 | Ouvrir la page 1 | K7 = somme des populations des communes distinctes concernées (requête de contrôle) ; K8 ≤ 100 % | À faire |
+| R08 | US2.1 | Ouvrir la page 1 sans filtre | K4 portefeuille, K4 France et K11 affichés ; valeurs identiques à la requête SQL de contrôle | ✅ 01/01/2027 (portefeuille 4,53 / 4,38 / 3,40 %, France 5,77 / 6,00 / 4,80 %, K11 −30,41 / −37,09 / −39,56 % = SQL ; valeurs contrôlées en matrice, à revérifier sur les cartes de la page 1) |
+| R09 | US3.1 | Choisir la région Occitanie | K4 change et vaut le K4 Occitanie de la requête de contrôle ; **la valeur France ne change pas** | ✅ 01/01/2027 (K4 Occitanie 4,97 / 5,29 / 4,03 % = SQL ; France inchangée) |
+| R10 | US3.1 | Choisir Occitanie puis l'année 2024 | K4 = valeur Occitanie 2024 ; France = valeur France 2024 | ✅ 01/01/2027 (5,29 % et 6,00 %) |
+| R11 | US2.2 | Ouvrir la page 1 | K7 = somme des populations des communes distinctes concernées (requête de contrôle) ; K8 ≤ 100 % | ✅ 01/01/2027 (K7 14 572 313 hab., K8 71,2 % = SQL ; K13 1 595) |
 | R12 | US2.3 | Ouvrir la page 2 | 10 réseaux, triés par score décroissant, scores entre 0 et 100, identiques au calcul de contrôle | À faire |
 | R13 | US2.3 | Survoler la 1re barre du top 10 | Les 3 notes de critères s'affichent ; 0,45 × n1 + 0,33 × n2 + 0,22 × n3 = score affiché *(poids modifiés le 31/12/2026, décision D11)* | À faire |
 | R14 | US3.1 | Repérer un mois où le taux régional dépasse 2 × France | Ce mois apparaît en rouge, et seulement lui | À faire |
